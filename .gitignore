@@ -1,0 +1,23 @@
+# Build Maven / Eclipse
+target/
+build/
+*.class
+.classpath
+.project
+.settings/
+.factorypath
+
+# Configuration locale et secrets
+config/application-local.properties
+*.local.properties
+.env
+
+# IDE et système
+.idea/
+*.iml
+.DS_Store
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+
