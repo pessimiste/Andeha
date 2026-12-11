@@ -14,7 +14,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>26</maven.compiler.release>
+        <maven.compiler.release>17</maven.compiler.release>
         <jakarta.servlet.version>6.1.0</jakarta.servlet.version>
         <jakarta.websocket.version>2.2.0</jakarta.websocket.version>
         <jakarta.annotation.version>3.0.0</jakarta.annotation.version>

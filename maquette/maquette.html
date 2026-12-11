@@ -1,0 +1,4223 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f0f4f6" />
+    <meta
+      name="description"
+      content="Andeha : maquette des cinq espaces de mobilité pour Antananarivo. Feux intelligents, bus, covoiturage, emploi et supervision."
+    />
+    <title>Andeha — Accueil</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235d8ba3'/%3E%3Cpath d='m8 23 8-15 8 15M12 18h8' fill='none' stroke='%23e3ebef' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <script>
+      (() => {
+        let preference;
+        try {
+          preference = localStorage.getItem("andeha-theme");
+        } catch {}
+        const theme = ["light", "dark"].includes(preference) ? preference : "light";
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === "dark" ? "#171c20" : "#f0f4f6";
+      })();
+    </script>
+    <style>
+      @charset "UTF-8";
+
+      :root {
+        color-scheme: light;
+        --bg: #fafaf7;
+        --wash: #f4f3e8;
+        --glass: #fafaf7f5;
+        --panel: #ffffff;
+        --soft: #f1f1eb;
+        --input: #f7f7f2;
+        --text: #20211b;
+        --muted: #66685d;
+        --line: #e1e2d8;
+        --accent: #686000;
+        --accent-hover: #484300;
+        --accent-soft: #fff5a3;
+        --accent-ink: #ffffff;
+        --action: #ffe500;
+        --action-hover: #f2d900;
+        --action-ink: #20211b;
+        --live: #ffe500;
+        --hero-edge: #171c2012;
+        --green: #64746e;
+        --green-bg: #e3e9e6;
+        --blue: #446b81;
+        --blue-bg: #e1ebf0;
+        --orange: #875a42;
+        --orange-bg: #f1e7df;
+        --purple: #6f6078;
+        --purple-bg: #ece8ef;
+        --teal: #4f7077;
+        --teal-bg: #e2ebed;
+        --red: #925850;
+        --red-bg: #f1e5e3;
+        --feature-surface: #242b30;
+        --feature-text: #f2f6f7;
+        --feature-muted: #c7d1d5;
+        --feature-line: #ffffff29;
+        --gutter: clamp(12px, 1.5vw, 24px);
+        --content-inset: max(
+          var(--gutter),
+          env(safe-area-inset-left),
+          env(safe-area-inset-right)
+        );
+        --header-height: 68px;
+        --panel-padding: clamp(15px, 2vw, 28px);
+        --intro-sky: #829dab;
+        --intro-horizon: #c4d5dc;
+        font:
+          16px/1.55 "Inter",
+          "Segoe UI",
+          system-ui,
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+        scroll-padding-top: calc(var(--header-height) + 16px);
+      }
+
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #171c20;
+        --wash: #222c32;
+        --glass: #1b2227e3;
+        --panel: #22292e;
+        --soft: #2b343a;
+        --input: #242c32;
+        --text: #e3ebef;
+        --muted: #b2c0c7;
+        --line: #39464e;
+        --accent: #ffe500;
+        --accent-hover: #fff36b;
+        --accent-soft: #3b381c;
+        --accent-ink: #20211b;
+        --action: #ffe500;
+        --action-hover: #fff04c;
+        --live: #ffe500;
+        --hero-edge: #11171b5c;
+        --green: #a5b0aa;
+        --green-bg: #303735;
+        --blue: #abc4d2;
+        --blue-bg: #2d3940;
+        --orange: #d0ad95;
+        --orange-bg: #3c3531;
+        --purple: #c2b5ca;
+        --purple-bg: #37323b;
+        --teal: #a8bec1;
+        --teal-bg: #2d383b;
+        --red: #dba8a0;
+        --red-bg: #3b3030;
+        --feature-surface: #1d2429;
+        --feature-text: #eef3f5;
+        --feature-muted: #c0cbd0;
+        --feature-line: #ffffff29;
+        --intro-sky: #202a30;
+        --intro-horizon: #34434b;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        border: 0;
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.58;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+        vertical-align: middle;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        font-size: 1.35rem;
+        letter-spacing: -0.025em;
+      }
+      h3 {
+        font-size: 1.1rem;
+        letter-spacing: -0.015em;
+      }
+      :where(a, button, input, select, summary):focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      ::selection {
+        color: var(--accent-ink);
+        background: var(--accent);
+      }
+
+      .workspace {
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
+      }
+      .app-shell {
+        padding-inline: max(var(--gutter), env(safe-area-inset-left))
+          max(var(--gutter), env(safe-area-inset-right));
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 500;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: var(--header-height);
+        padding-inline: var(--content-inset);
+        background: var(--glass);
+        border-bottom: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        backdrop-filter: blur(18px) saturate(140%);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.065em;
+        flex: none;
+      }
+      .brand svg {
+        width: 30px;
+        height: 30px;
+        padding: 5px;
+        border-radius: 9px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        stroke-width: 2.5;
+      }
+      .brand-dot {
+        color: var(--accent);
+      }
+      #main-nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+      .nav-link svg {
+        display: none;
+        width: 17px;
+        height: 17px;
+      }
+      .nav-link:hover,
+      .icon-button:hover {
+        background: var(--soft);
+        color: var(--text);
+      }
+      .nav-link[aria-current] {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .header-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .icon-button {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--text);
+      }
+      .mobile-menu {
+        display: none;
+      }
+      .app-shell {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+      }
+      main {
+        flex: 1;
+        padding-block: clamp(22px, 2.5vw, 40px) clamp(26px, 3vw, 48px);
+      }
+      .site-footer,
+      .footer-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+      }
+      .site-footer {
+        justify-content: space-between;
+        padding-block: 9px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+      .site-footer > span {
+        color: var(--text);
+        font-weight: 650;
+      }
+      .footer-intro {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 4px;
+        background: transparent;
+        color: var(--accent);
+        font-weight: 650;
+      }
+      .footer-intro:hover {
+        text-decoration: underline;
+      }
+      .footer-intro svg {
+        width: 14px;
+        height: 14px;
+      }
+      .skip-link {
+        position: fixed;
+        z-index: 700;
+        inset: 10px auto auto 10px;
+        padding: 12px 16px;
+        color: var(--accent-ink);
+        background: var(--accent);
+        border-radius: 10px;
+        transform: translateY(-150%);
+      }
+      .skip-link:focus {
+        transform: none;
+      }
+      .noscript {
+        margin: 24px var(--gutter);
+      }
+
+      body:has(#view:empty):not(:has(.noscript)) .workspace {
+        visibility: hidden;
+      }
+      :root:has(.intro-screen[open]) {
+        overflow: hidden;
+      }
+      .intro-screen {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        background: linear-gradient(
+          var(--intro-sky),
+          var(--intro-sky) max(0%, calc(50% - 37.5vw)),
+          var(--intro-horizon) min(100%, calc(50% + 37.5vw)),
+          var(--intro-horizon)
+        );
+      }
+      .intro-screen::backdrop {
+        background: var(--intro-sky);
+      }
+      .intro-screen video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .intro-skip {
+        position: absolute;
+        right: max(20px, env(safe-area-inset-right));
+        bottom: max(20px, env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 10px 17px;
+        border-radius: 999px;
+        background: #263943;
+        color: #f2f6f7;
+        font-size: 0.875rem;
+        font-weight: 650;
+      }
+      .intro-skip:hover {
+        background: #1d2d35;
+      }
+      .intro-skip:focus-visible {
+        outline-color: var(--accent);
+      }
+      @media (min-aspect-ratio: 4/3) {
+        .intro-screen video {
+          object-fit: cover;
+        }
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 10px 17px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        line-height: 1.4;
+        font-weight: 650;
+        text-align: center;
+      }
+      .button,
+      .nav-link,
+      .icon-button,
+      .operator-links a {
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease,
+          border-color 0.3s ease,
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .button svg {
+        width: 17px;
+        height: 17px;
+      }
+      .button-primary {
+        color: var(--action-ink);
+        background: var(--action);
+      }
+      .button-primary:hover {
+        background: var(--action-hover);
+      }
+      .button-quiet {
+        color: var(--text);
+        border-color: var(--line);
+        background: var(--panel);
+      }
+      .button-quiet:hover {
+        background: var(--soft);
+        border-color: var(--accent);
+      }
+      .button-text {
+        background: transparent;
+        color: var(--accent);
+      }
+      .button-text:hover {
+        background: var(--accent-soft);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .small {
+        font-size: 0.875rem;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .green {
+        --tone: var(--green);
+        --tone-bg: var(--green-bg);
+      }
+      .blue {
+        --tone: var(--blue);
+        --tone-bg: var(--blue-bg);
+      }
+      .orange {
+        --tone: var(--orange);
+        --tone-bg: var(--orange-bg);
+      }
+      .purple {
+        --tone: var(--purple);
+        --tone-bg: var(--purple-bg);
+      }
+      .teal {
+        --tone: var(--teal);
+        --tone-bg: var(--teal-bg);
+      }
+      .red {
+        --tone: var(--red);
+        --tone-bg: var(--red-bg);
+      }
+      .neutral {
+        --tone: var(--muted);
+        --tone-bg: var(--soft);
+      }
+      .feature-icon {
+        display: inline-grid;
+        place-items: center;
+        flex: none;
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        background: var(--tone-bg);
+        color: var(--tone);
+      }
+      .feature-icon svg {
+        width: 23px;
+        height: 23px;
+      }
+      .badge {
+        display: inline-flex;
+        width: fit-content;
+        padding: 4px 9px;
+        background: var(--tone-bg);
+        color: var(--tone);
+        border-radius: 7px;
+        font-size: 0.75rem;
+        font-weight: 650;
+      }
+
+      /* Accueil : un formulaire de trajet et des accès directs aux services. */
+      body[data-page="accueil"] .app-shell {
+        padding-inline: var(--content-inset);
+      }
+      body[data-page="accueil"] main {
+        padding-block: 0 32px;
+      }
+      .home-hero {
+        padding: 46px 20px 36px;
+        text-align: center;
+        background: #ffe500;
+        border-radius: 0 0 28px 28px;
+        color: #20211b;
+      }
+      .home-location {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+      .home-location svg {
+        width: 16px;
+        height: 16px;
+      }
+      .home-hero h1 {
+        margin-top: 18px;
+        font-size: clamp(2.8rem, 5.6vw, 5rem);
+        font-weight: 750;
+        line-height: 1.02;
+        letter-spacing: -0.055em;
+      }
+      .home-description {
+        margin: 18px auto 28px;
+        font-size: 1rem;
+      }
+      .home-booking {
+        width: 100%;
+        max-width: 960px;
+        min-width: 0;
+        margin: auto;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--panel);
+        color: var(--text);
+        text-align: left;
+      }
+      .booking-heading,
+      .booking-heading > span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .booking-heading {
+        justify-content: space-between;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+      .booking-heading > a {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .booking-heading > a svg {
+        width: 15px;
+      }
+      .home-search {
+        display: grid;
+        gap: 16px;
+      }
+      .home-route-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .home-trip-options {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr) minmax(0, 1.4fr);
+        gap: 14px;
+        align-items: end;
+      }
+      .home-trip-options .button {
+        min-height: 45px;
+        justify-content: center;
+        white-space: nowrap;
+      }
+      .home-booking-note {
+        color: var(--muted);
+        font-size: 0.75rem;
+        margin-top: 14px;
+      }
+      .home-services {
+        padding-block: 32px;
+      }
+      .home-section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .home-section-heading h2 {
+        font-size: 1.35rem;
+      }
+      .home-section-heading > span {
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+      .resident-services {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .service-card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px 10px;
+        padding: 20px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .service-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: #ffe500;
+        color: #20211b;
+      }
+      .service-card > div {
+        grid-column: 1;
+      }
+      .service-card > svg {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        align-self: center;
+        width: 18px;
+      }
+      .service-card h3 {
+        font-size: 1rem;
+      }
+      .service-card p {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+      .service-card:hover,
+      .home-bus-preview:hover {
+        border-color: var(--accent);
+      }
+      .home-bus-preview {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 16px;
+        padding: 16px 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--panel);
+        font-size: 0.875rem;
+      }
+      .home-bus-preview small {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+      }
+      .home-bus-wait {
+        margin-left: auto;
+        white-space: nowrap;
+      }
+      .operator-services {
+        padding-block: 24px 12px;
+        border-top: 1px solid var(--line);
+      }
+      .operator-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .operator-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 0.8125rem;
+      }
+      .operator-links a > svg {
+        width: 16px;
+        height: 16px;
+      }
+      .operator-links a:hover {
+        background: var(--accent-soft);
+      }
+      .brand svg {
+        background: #ffe500;
+        color: #20211b;
+      }
+      .brand-dot {
+        color: var(--text);
+      }
+      .nav-link[aria-current] {
+        background: #ffe500;
+        color: #20211b;
+      }
+
+      .page-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 14px 24px;
+        margin-bottom: 24px;
+      }
+      .page-description {
+        max-width: 68ch;
+        margin-top: 8px;
+        color: var(--muted);
+      }
+      .role-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid var(--line);
+        margin: -4px 0 24px;
+      }
+      .role-tabs a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 8px 13px;
+        border-radius: 9px;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+      .role-tabs a svg {
+        width: 17px;
+        height: 17px;
+      }
+      .role-tabs a[aria-current],
+      .role-tabs a:hover {
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .panel {
+        min-width: 0;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+      .panel-heading {
+        padding: var(--panel-padding) var(--panel-padding) 0;
+      }
+      .panel-heading h2 {
+        font-size: 1.2rem;
+      }
+      .panel-heading p {
+        color: var(--muted);
+        font-size: 0.875rem;
+        margin-top: 5px;
+      }
+      .panel-body {
+        min-width: 0;
+        padding: var(--panel-padding);
+      }
+      .panel-heading + .panel-body {
+        padding-top: 18px;
+      }
+      .content-split,
+      .secondary-tools {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 16px;
+      }
+      .content-split.wide-left {
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, min(38%, 33rem));
+      }
+      .selection-panel {
+        padding: 17px var(--panel-padding);
+      }
+      .selection-panel > .field {
+        max-width: 400px;
+      }
+      .section-gap {
+        margin-top: 20px;
+      }
+      .sample-note {
+        color: var(--muted);
+        font-size: 0.8125rem;
+        margin-top: 18px;
+      }
+      .disclosure summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 54px;
+        padding: 12px var(--panel-padding);
+        border-radius: 15px;
+        font-weight: 650;
+        cursor: pointer;
+        list-style: none;
+      }
+      .disclosure summary::-webkit-details-marker {
+        display: none;
+      }
+      .disclosure summary > svg {
+        width: 18px;
+        color: var(--accent);
+      }
+      .disclosure summary:hover {
+        background: var(--input);
+      }
+      .disclosure[open] summary {
+        border-bottom: 1px solid var(--line);
+        border-radius: 15px 15px 0 0;
+      }
+      .disclosure[open] summary > svg {
+        transform: rotate(180deg);
+      }
+
+      .form-stack {
+        display: grid;
+        gap: 16px;
+      }
+      .form-stack > .button {
+        justify-self: start;
+      }
+      .field-row,
+      .trip-search {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .trip-search {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .field {
+        display: grid;
+        align-content: start;
+        gap: 6px;
+        min-width: 0;
+      }
+      .field > span {
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        min-width: 0;
+        min-height: 45px;
+        padding: 8px 11px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--input);
+        color: var(--text);
+        font-size: 1rem;
+      }
+      .field input::placeholder {
+        color: var(--muted);
+      }
+      .form-error {
+        color: var(--red);
+        font-size: 0.875rem;
+      }
+      .info-box,
+      .success-box {
+        padding: 12px 15px;
+        background: var(--soft);
+        border-radius: 9px;
+        font-size: 0.875rem;
+      }
+      .success-box {
+        display: flex;
+        align-items: start;
+        gap: 9px;
+        color: var(--green);
+        background: var(--green-bg);
+      }
+      .info-box.section-gap {
+        margin-block: 0 16px;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .stat-card {
+        min-width: 0;
+        padding: 16px 19px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+      }
+      .stat-label {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 0.8125rem;
+        font-weight: 650;
+      }
+      .stat-label svg {
+        width: 17px;
+        height: 17px;
+        color: var(--accent);
+      }
+      .stat-card > strong {
+        display: block;
+        margin-top: 6px;
+        font-size: clamp(1.4rem, 2.65vw, 1.9rem);
+        line-height: 1.13;
+        letter-spacing: -0.035em;
+        overflow-wrap: anywhere;
+      }
+      .stat-card > span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.8125rem;
+        margin-top: 4px;
+      }
+      .list-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 9px 16px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.875rem;
+      }
+      .list-row:first-child {
+        padding-top: 0;
+      }
+      .list-row:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+      .list-row p {
+        margin-top: 4px;
+      }
+      .list-row time {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .table-scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.875rem;
+        white-space: nowrap;
+      }
+      th {
+        color: var(--text);
+        background: var(--soft);
+        font-weight: 650;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .inline-form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 7px;
+      }
+      .inline-form .field {
+        min-width: 135px;
+      }
+      .inline-form .form-error {
+        flex-basis: 100%;
+        white-space: normal;
+      }
+      .block-text {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.75rem;
+      }
+
+      .map-panel .panel-body {
+        padding: 14px;
+      }
+      .mobility-map {
+        height: clamp(300px, 48svh, 560px);
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        z-index: 0;
+      }
+      .mobility-map.leaflet-container .leaflet-control-attribution {
+        background: var(--panel);
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .mobility-map .leaflet-control-attribution a {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+      .mobility-map .leaflet-tile-pane {
+        filter: saturate(0.4);
+      }
+      .mobility-map.map-dark .leaflet-tile-pane {
+        filter: invert(1) hue-rotate(180deg) saturate(0.25) brightness(0.8);
+      }
+      .mobility-map .leaflet-bar a {
+        background: var(--panel);
+        color: var(--text);
+        border-color: var(--line);
+      }
+      .map-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px 12px;
+        margin-top: 10px;
+      }
+      .map-toolbar .sample-note {
+        margin: 0;
+      }
+      .map-panel > .panel-body > #map-status {
+        margin-block: 5px 10px;
+      }
+      .legend-inline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 13px;
+      }
+      .legend-inline > span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .legend-inline i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--tone);
+      }
+      .map-fallback {
+        padding: 22px;
+        color: var(--muted);
+      }
+      .mobility-pin {
+        background: transparent;
+        border: 0;
+      }
+      .junction-pin,
+      .stop-pin,
+      .bus-pin {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border: 3px solid var(--panel);
+        border-radius: 50%;
+        color: #fff;
+        background: var(--pin-color, var(--blue));
+        box-shadow: 0 2px 8px #0003;
+      }
+      .junction-pin svg {
+        width: 19px;
+        height: 19px;
+      }
+      .junction-pin.selected,
+      .stop-pin.selected {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .stop-pin {
+        background: var(--panel);
+        color: var(--text);
+        border: 2px solid var(--blue);
+        font:
+          650 12px/1 system-ui,
+          sans-serif;
+      }
+      .bus-pin {
+        border-radius: 8px;
+        width: 46px;
+        height: 28px;
+        background: var(--line-color);
+        font:
+          700 11px/1 system-ui,
+          sans-serif;
+      }
+      .pin-name {
+        display: block;
+        width: max-content;
+        max-width: 140px;
+        padding: 3px 6px;
+        margin: 4px 0 0 -10px;
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        font:
+          12px/1.4 system-ui,
+          sans-serif;
+      }
+      .inspector {
+        display: grid;
+        gap: 14px;
+        justify-items: start;
+        padding: var(--panel-padding);
+      }
+      .inspector .eyebrow {
+        margin-bottom: -9px;
+      }
+      .inspector form {
+        width: 100%;
+      }
+      .phase-summary {
+        display: grid;
+        gap: 5px;
+        width: 100%;
+        padding: 10px 13px;
+        background: var(--soft);
+        border-radius: 9px;
+        font-size: 0.875rem;
+      }
+      .phase-summary > span {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .phase-summary b {
+        color: var(--tone);
+      }
+      [data-manual-fields] {
+        display: grid;
+        gap: 14px;
+      }
+      .junction-list,
+      .stop-demand-grid,
+      .bus-stops {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+      }
+      .junction-choice,
+      .bus-stop {
+        display: grid;
+        align-content: start;
+        justify-items: start;
+        gap: 5px;
+        min-width: 0;
+        padding: 11px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--panel);
+        color: var(--text);
+        text-align: left;
+        font-size: 0.875rem;
+      }
+      .junction-choice.selected,
+      .bus-stop[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .junction-choice:hover,
+      .bus-stop:hover {
+        border-color: var(--accent);
+      }
+      .junction-choice small,
+      .bus-stop small {
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+      .bus-stop > span {
+        display: grid;
+        place-items: center;
+        width: 25px;
+        height: 25px;
+        color: var(--accent);
+        border-radius: 50%;
+        background: var(--soft);
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+      .demand-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+      .demand-number span {
+        display: block;
+        margin-top: 5px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0;
+      }
+
+      .arrival-card,
+      .stop-board {
+        border-radius: 16px;
+        padding: var(--panel-padding);
+        background: var(--feature-surface);
+        color: var(--feature-text);
+      }
+      .arrival-top,
+      .arrival-footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 14px;
+        font-size: 0.875rem;
+      }
+      .arrival-top svg,
+      .arrival-footer svg {
+        width: 16px;
+        height: 16px;
+        margin-right: 5px;
+      }
+      .line-badge {
+        display: inline-grid;
+        place-items: center;
+        width: fit-content;
+        min-width: 41px;
+        padding: 4px 8px;
+        border-radius: 7px;
+        background: #dce9ef;
+        color: #334b58;
+        font-size: 1rem;
+        font-weight: 750;
+      }
+      .arrival-card h2 {
+        margin: 19px 0 4px;
+        font-size: clamp(1.8rem, 4vw, 2.55rem);
+        font-weight: 550;
+      }
+      .arrival-card h2 strong {
+        color: #c4deea;
+      }
+      .arrival-card > p,
+      .arrival-footer {
+        color: var(--feature-muted);
+      }
+      .arrival-footer {
+        border-top: 1px solid var(--feature-line);
+        padding-top: 12px;
+        margin-top: 17px;
+      }
+      .board-heading,
+      .board-heading > div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .board-heading {
+        justify-content: space-between;
+        padding-bottom: 17px;
+      }
+      .board-heading h2 {
+        font-size: clamp(1.3rem, 3vw, 2rem);
+      }
+      .board-heading time {
+        color: var(--feature-muted);
+        font-size: 1rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .board-columns,
+      .board-row {
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-top: 1px solid var(--feature-line);
+      }
+      .board-columns {
+        color: var(--feature-muted);
+        font-size: 0.75rem;
+        font-weight: 650;
+      }
+      .board-row > strong {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .board-row > span:last-child,
+      .board-columns > span:last-child {
+        text-align: right;
+      }
+      .board-row b {
+        font-size: 1.45rem;
+      }
+      .board-row small {
+        font-weight: 400;
+        color: var(--feature-muted);
+      }
+
+      .results-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .trips-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 14px;
+      }
+      .trip-card {
+        display: grid;
+        justify-items: start;
+        gap: 10px;
+        padding: var(--panel-padding);
+      }
+      .trip-card .button {
+        margin-top: 3px;
+      }
+      .trip-route {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+        font-size: 1.0625rem;
+        font-weight: 700;
+      }
+      .trip-route svg {
+        width: 17px;
+        height: 17px;
+        color: var(--accent);
+      }
+      .trip-details {
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      .trip-price {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px;
+      }
+      .trip-price strong {
+        font-size: 1.4rem;
+      }
+      .trip-price span {
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+      .total-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+        margin: 15px 0;
+        font-size: 0.875rem;
+      }
+      .total-line strong {
+        font-size: 1.2rem;
+      }
+      .empty-state,
+      .confirmation {
+        display: grid;
+        justify-items: center;
+        gap: 11px;
+        padding: clamp(22px, 4vw, 42px);
+        text-align: center;
+      }
+      .empty-state > p {
+        color: var(--muted);
+      }
+      .empty-state > svg {
+        width: 26px;
+        height: 26px;
+        color: var(--accent);
+      }
+      .success-mark {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--green-bg);
+        color: var(--green);
+      }
+
+      .career-list {
+        display: grid;
+        gap: 8px;
+        margin: 0 0 14px;
+        padding-left: 19px;
+      }
+      .career-list li::marker {
+        color: var(--accent);
+      }
+      .job-offer {
+        display: grid;
+        gap: 8px;
+        justify-items: start;
+      }
+      .job-offer p {
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      .earning {
+        font-size: 1.4rem;
+      }
+      .mini-timeline {
+        display: grid;
+        gap: 12px;
+        list-style: none;
+        margin: 18px 0;
+        padding: 0;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      .mini-timeline li {
+        position: relative;
+        padding-left: 19px;
+      }
+      .mini-timeline li::before {
+        content: "";
+        position: absolute;
+        top: 0.48em;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        border: 1px solid var(--muted);
+        border-radius: 50%;
+      }
+      .mini-timeline .done {
+        color: var(--text);
+      }
+      .mini-timeline .done::before {
+        border-color: var(--accent);
+        background: var(--accent);
+      }
+
+      .architecture {
+        padding: var(--panel-padding);
+      }
+      .architecture-core {
+        display: grid;
+        gap: 9px;
+        justify-items: center;
+        padding: var(--panel-padding);
+        border-radius: 12px;
+        background: var(--soft);
+        text-align: center;
+      }
+      .architecture-core p {
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .architecture-modules {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .architecture-modules a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        font-size: 0.875rem;
+      }
+      .architecture-modules a:hover {
+        border-color: var(--accent);
+      }
+      .architecture-modules svg {
+        color: var(--accent);
+        width: 16px;
+        height: 16px;
+      }
+      .architecture-modules a > svg:last-child {
+        margin-left: auto;
+      }
+      .chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin: 12px 0 18px;
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+      .chart-legend > span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .chart-legend i {
+        width: 9px;
+        height: 9px;
+        border-radius: 2px;
+        background: #b9aea3;
+      }
+      .chart-legend > span:last-child i {
+        background: var(--accent);
+      }
+      .comparison-chart {
+        display: grid;
+        gap: 14px;
+      }
+      .bar-group {
+        display: grid;
+        grid-template-columns: minmax(135px, 0.3fr) 1fr;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.875rem;
+      }
+      .bar-pair {
+        display: grid;
+        gap: 4px;
+        border-left: 1px solid var(--line);
+      }
+      .bar-pair > div {
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        min-width: 55px;
+        padding: 4px 7px;
+        border-radius: 0 5px 5px 0;
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+      .bar-before {
+        background: #b9aea3;
+        color: #332c28;
+      }
+      .bar-after {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+      .toast {
+        position: fixed;
+        z-index: 1200;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: min(580px, calc(100% - 30px));
+        padding: 12px 17px;
+        background: var(--text);
+        color: var(--panel);
+        border-radius: 10px;
+        box-shadow: 0 8px 24px #0003;
+        font-size: 0.875rem;
+      }
+
+      @media (max-width: 920px) {
+        :root {
+          --header-height: 62px;
+        }
+        .mobile-menu {
+          display: grid;
+        }
+        #main-nav {
+          position: absolute;
+          top: 100%;
+          inset-inline: 0;
+          display: none;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 6px;
+          max-height: calc(100dvh - var(--header-height));
+          overflow-y: auto;
+          padding: 10px var(--gutter) 13px;
+          background: var(--panel);
+          border-bottom: 1px solid var(--line);
+          box-shadow: 0 8px 16px #14100f12;
+        }
+        #main-nav.open {
+          display: grid;
+        }
+        .nav-link svg {
+          display: block;
+        }
+        .architecture-modules {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 760px) {
+        .content-split,
+        .content-split.wide-left,
+        .secondary-tools {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
+        }
+        .trip-search {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .mobility-map {
+          height: clamp(240px, 55vw, 350px);
+        }
+        .bar-group {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 475px) {
+        #main-nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .nav-link {
+          padding-inline: 8px;
+          font-size: 0.875rem;
+        }
+        .site-header {
+          gap: 12px;
+        }
+        .site-footer {
+          padding-top: 14px;
+        }
+        .role-tabs a {
+          gap: 6px;
+          padding-inline: 9px;
+          font-size: 0.8125rem;
+        }
+        .role-tabs a svg {
+          width: 15px;
+          height: 15px;
+        }
+        .field-row,
+        .trip-search {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 11px;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .stat-card {
+          padding: 11px 13px;
+        }
+        .stat-label svg {
+          width: 15px;
+          height: 15px;
+        }
+        .architecture-modules a > svg:last-child {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .home-hero {
+          padding: 28px 16px 24px;
+          border-radius: 0 0 20px 20px;
+        }
+        .home-booking {
+          padding: 18px;
+        }
+        .home-trip-options {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .home-trip-options .button {
+          grid-column: 1 / -1;
+        }
+        .resident-services {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .service-card {
+          grid-template-columns: auto 1fr auto;
+          align-items: center;
+          gap: 14px;
+          padding: 16px;
+        }
+        .service-card > div {
+          grid-column: 2;
+        }
+        .service-card > svg {
+          grid-column: 3;
+          grid-row: 1;
+        }
+        .home-section-heading {
+          align-items: start;
+          flex-direction: column;
+          gap: 4px;
+        }
+      }
+      @media (max-width: 475px) {
+        .home-hero {
+          margin-inline: calc(-1 * var(--content-inset));
+        }
+        .home-route-fields {
+          grid-template-columns: 1fr;
+        }
+        .home-description {
+          max-width: 28ch;
+        }
+        .home-bus-preview {
+          flex-wrap: wrap;
+          padding: 14px;
+          gap: 10px;
+        }
+        .home-bus-preview > .service-icon {
+          display: none;
+        }
+        .home-bus-wait {
+          font-size: 0.8125rem;
+          white-space: normal;
+        }
+        .booking-heading {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .service-card > div {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+      }
+
+      .offline-map {
+        position: relative;
+        overflow: hidden;
+        background: var(--soft);
+      }
+      .offline-map-lines {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        stroke: #c9bd34;
+        stroke-width: 2;
+        fill: none;
+      }
+      .offline-map-point {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        max-width: 34%;
+        padding: 10px;
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        color: var(--text);
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+      }
+      .offline-map-point[aria-pressed="true"] {
+        background: #ffe500;
+        color: #20211b;
+        border-color: #20211b;
+      }
+      .offline-map-caption {
+        position: absolute;
+        bottom: 10px;
+        left: 12px;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <div class="workspace">
+      <header class="site-header">
+        <a class="brand" href="#/" aria-label="Andeha, accueil">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M5 26 16 5l11 21M10 19h12M13 26l3-6 3 6" />
+          </svg>
+          <span>
+            andeha
+            <span class="brand-dot">.</span>
+          </span>
+        </a>
+        <nav id="main-nav" aria-label="Navigation principale"></nav>
+        <div class="header-actions">
+          <button
+            class="theme-toggle icon-button"
+            id="theme-toggle"
+            data-action="theme"
+            type="button"
+            aria-label="Activer le mode sombre"
+          ></button>
+          <button
+            class="icon-button mobile-menu"
+            id="menu-button"
+            type="button"
+            aria-label="Ouvrir la navigation"
+            aria-controls="main-nav"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div class="app-shell">
+        <main id="main-content" tabindex="-1"><div id="view"></div></main>
+        <footer class="site-footer">
+          <span>Andeha · Antananarivo en mouvement.</span>
+          <span>Démonstration locale</span>
+        </footer>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <noscript>
+      <p class="noscript">
+        Cette maquette utilise JavaScript pour naviguer entre ses écrans. Les cinq espaces
+        : trafic, bus, covoiturage, emploi et supervision.
+      </p>
+    </noscript>
+    <script>
+      "use strict";
+      const modules = {};
+      // Données de démonstration et actions
+      modules.store = (() => {
+        const STORAGE_KEY = "andeha-mobilite-v3";
+        const QUARTERS = ["Anosy", "Analakely", "Behoririka", "Ampefiloha"];
+        // Demonstration routes: identifiers deliberately do not impersonate real taxi-be lines.
+        const STOP_LOCATIONS = {
+          S1: { name: "Anosy", lat: -18.91565, lng: 47.52038, landmark: "Place Anosy" },
+          S2: {
+            name: "Analakely",
+            lat: -18.9087,
+            lng: 47.5266,
+            landmark: "Secteur du marché",
+          },
+          S3: {
+            name: "Behoririka",
+            lat: -18.9007,
+            lng: 47.526,
+            landmark: "Carrefour Behoririka",
+          },
+          S4: {
+            name: "Ampefiloha",
+            lat: -18.9169,
+            lng: 47.5108,
+            landmark: "Axe Ampefiloha",
+          },
+        };
+        const ROUTES = [
+          {
+            id: "L1",
+            name: "Boucle Centre",
+            destination: "Anosy → Analakely → Behoririka → Anosy",
+            stops: ["S1", "S2", "S3"],
+            minutes: [5, 4, 8],
+            color: "#6889b4",
+          },
+          {
+            id: "L2",
+            name: "Boucle Ouest",
+            destination: "Ampefiloha → Anosy → Analakely → Ampefiloha",
+            stops: ["S4", "S1", "S2"],
+            minutes: [4, 5, 7],
+            color: "#bc873c",
+          },
+        ];
+        const TRAFFIC_LINKS = [
+          ["F04", "F01"],
+          ["F01", "F02"],
+          ["F02", "F03"],
+        ];
+        function servedLines(stopId) {
+          return ROUTES.filter((r) => r.stops.includes(stopId));
+        }
+        function directionAt(lineId, stopId) {
+          const route = ROUTES.find((r) => r.id === lineId);
+          if (!route) return "";
+          const index = route.stops.indexOf(stopId);
+          if (index < 0) return "";
+          return STOP_LOCATIONS[route.stops[(index + 1) % route.stops.length]].name;
+        }
+        function waitingFor(stop, lineId) {
+          return stop.waitingByLine?.[lineId] ?? 0;
+        }
+        function stopTotal(stop) {
+          return Object.values(stop.waitingByLine ?? {}).reduce(
+            (sum, count) => sum + count,
+            0,
+          );
+        }
+        function busLocation(bus) {
+          const route = ROUTES.find((r) => r.id === bus.line);
+          const index = Math.floor(bus.progress) % route.stops.length;
+          const previous = route.stops[index],
+            next = route.stops[(index + 1) % route.stops.length],
+            fraction = bus.progress % 1;
+          const a = STOP_LOCATIONS[previous],
+            b = STOP_LOCATIONS[next];
+          return {
+            previous,
+            next,
+            fraction,
+            lat: a.lat + (b.lat - a.lat) * fraction,
+            lng: a.lng + (b.lng - a.lng) * fraction,
+          };
+        }
+        // Preserve previous local edits while upgrading stop demand to line-specific queues.
+        function upgradeTransport(previous) {
+          const state = structuredClone(previous);
+          if (state.transportVersion === 2) return state;
+          state.transportVersion = 2;
+          for (const stop of state.stops) {
+            const lines = servedLines(stop.id);
+            const total = Math.max(0, Number(stop.waiting) || 0);
+            stop.waitingByLine = Object.fromEntries(
+              lines.map((line, index) => [
+                line.id,
+                index === 0
+                  ? Math.ceil(total * (lines.length === 1 ? 1 : 0.63))
+                  : total - Math.ceil(total * 0.63),
+              ]),
+            );
+            stop.waiting = stopTotal(stop);
+          }
+          for (const signal of state.signals) {
+            const location = STOP_LOCATIONS[`S${Number(signal.id.slice(1))}`];
+            if (location) signal.position = { lat: location.lat, lng: location.lng };
+          }
+          for (const bus of state.buses) {
+            const route = ROUTES.find((r) => r.id === bus.line);
+            bus.progress = Math.max(0, bus.progress) % route.stops.length;
+            if (bus.targetStop && !route.stops.includes(bus.targetStop))
+              bus.targetStop = null;
+          }
+          return state;
+        }
+        function congestion(state, signal) {
+          const queue = signal.queueNS + signal.queueEO,
+            blocked = state.incidents.some(
+              (i) =>
+                i.status === "active" &&
+                i.type === "blocage" &&
+                i.path.includes(signal.id),
+            );
+          if (blocked)
+            return { label: "Bloqué", color: "#c34f49", level: "blocked", queue };
+          if (queue >= 35)
+            return { label: "Très chargé", color: "#c34f49", level: "high", queue };
+          if (queue >= 23)
+            return { label: "Ralenti", color: "#b7771f", level: "medium", queue };
+          return { label: "Fluide", color: "#3f8c63", level: "low", queue };
+        }
+        const PROFESSIONS = [
+          "Livraison à vélo cargo",
+          "Conduite utilitaire",
+          "Préparation de commandes",
+        ];
+        function localDate(date = new Date()) {
+          return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+        }
+        function createDemoState(now = new Date()) {
+          const tomorrow = new Date(now);
+          tomorrow.setDate(tomorrow.getDate() + 1);
+          return upgradeTransport({
+            version: 3,
+            updatedAt: now.toISOString(),
+            profile: { name: "", phone: "" },
+            coordination: { enabled: true, axis: "NS" },
+            signals: [
+              {
+                id: "F01",
+                name: "Anosy",
+                queueNS: 22,
+                queueEO: 9,
+                mode: "auto",
+                axis: "NS",
+                duration: 40,
+                connected: true,
+                position: { lat: -18.918, lng: 47.522 },
+              },
+              {
+                id: "F02",
+                name: "Analakely",
+                queueNS: 15,
+                queueEO: 11,
+                mode: "auto",
+                axis: "NS",
+                duration: 35,
+                connected: true,
+                position: { lat: -18.907, lng: 47.527 },
+              },
+              {
+                id: "F03",
+                name: "Behoririka",
+                queueNS: 28,
+                queueEO: 14,
+                mode: "auto",
+                axis: "NS",
+                duration: 45,
+                connected: true,
+                position: { lat: -18.897, lng: 47.524 },
+              },
+              {
+                id: "F04",
+                name: "Ampefiloha",
+                queueNS: 12,
+                queueEO: 7,
+                mode: "auto",
+                axis: "NS",
+                duration: 30,
+                connected: true,
+                position: { lat: -18.917, lng: 47.515 },
+              },
+            ],
+            stops: [
+              { id: "S1", name: "Anosy", waiting: 16 },
+              { id: "S2", name: "Analakely", waiting: 38 },
+              { id: "S3", name: "Behoririka", waiting: 24 },
+              { id: "S4", name: "Ampefiloha", waiting: 9 },
+            ],
+            buses: [
+              {
+                id: "B01",
+                line: "L1",
+                passagers: 28,
+                capacity: 40,
+                progress: 0.4,
+                status: "en_ligne",
+                targetStop: null,
+              },
+              {
+                id: "B02",
+                line: "L1",
+                passagers: 35,
+                capacity: 40,
+                progress: 2.45,
+                status: "en_ligne",
+                targetStop: null,
+              },
+              {
+                id: "B03",
+                line: "L2",
+                passagers: 19,
+                capacity: 35,
+                progress: 0.75,
+                status: "en_ligne",
+                targetStop: null,
+              },
+              {
+                id: "B04",
+                line: "L1",
+                passagers: 0,
+                capacity: 40,
+                progress: 0,
+                status: "reserve",
+                targetStop: null,
+              },
+              {
+                id: "B05",
+                line: "L2",
+                passagers: 0,
+                capacity: 35,
+                progress: 0,
+                status: "reserve",
+                targetStop: null,
+              },
+            ],
+            trips: [
+              {
+                id: "T01",
+                driver: "Miora",
+                phone: "Compte démo",
+                from: "Anosy",
+                to: "Analakely",
+                date: localDate(tomorrow),
+                time: "07:30",
+                seats: 3,
+                price: 1500,
+                owner: false,
+                status: "ouvert",
+              },
+              {
+                id: "T02",
+                driver: "Tiana",
+                phone: "Compte démo",
+                from: "Ampefiloha",
+                to: "Behoririka",
+                date: localDate(tomorrow),
+                time: "08:00",
+                seats: 2,
+                price: 2000,
+                owner: false,
+                status: "ouvert",
+              },
+              {
+                id: "T03",
+                driver: "Fara",
+                phone: "Compte démo",
+                from: "Behoririka",
+                to: "Anosy",
+                date: localDate(tomorrow),
+                time: "17:15",
+                seats: 3,
+                price: 2000,
+                owner: false,
+                status: "ouvert",
+              },
+            ],
+            bookings: [],
+            workers: [
+              {
+                id: "W01",
+                name: "Rado",
+                phone: "Compte démo",
+                profession: PROFESSIONS[0],
+                fromCart: true,
+                trained: true,
+                cooperative: "Andeha Livraison",
+              },
+              {
+                id: "W02",
+                name: "Hery",
+                phone: "Compte démo",
+                profession: PROFESSIONS[1],
+                fromCart: true,
+                trained: true,
+                cooperative: "Andeha Livraison",
+              },
+              {
+                id: "W03",
+                name: "Lova",
+                phone: "Compte démo",
+                profession: PROFESSIONS[0],
+                fromCart: true,
+                trained: false,
+                cooperative: "Andeha Livraison",
+              },
+            ],
+            deliveries: [
+              {
+                id: "D01",
+                from: "Anosy",
+                to: "Analakely",
+                parcel: "Petit colis",
+                fee: 5000,
+                status: "a_attribuer",
+                workerId: null,
+              },
+              {
+                id: "D02",
+                from: "Ampefiloha",
+                to: "Behoririka",
+                parcel: "Documents",
+                fee: 4000,
+                status: "en_cours",
+                workerId: "W02",
+              },
+              {
+                id: "D03",
+                from: "Behoririka",
+                to: "Anosy",
+                parcel: "Courses alimentaires",
+                fee: 6000,
+                status: "a_attribuer",
+                workerId: null,
+              },
+            ],
+            incidents: [],
+            journal: [
+              {
+                id: "J01",
+                text: "Données de démonstration chargées.",
+                at: now.toISOString(),
+                module: "supervision",
+              },
+              {
+                id: "J02",
+                text: "4 carrefours disponibles dans le réseau local.",
+                at: now.toISOString(),
+                module: "feux",
+              },
+              {
+                id: "J03",
+                text: "2 bus de réserve prêts à être affectés.",
+                at: now.toISOString(),
+                module: "bus",
+              },
+            ],
+          });
+        }
+        const GRAPH = {
+          F01: ["F02", "F04"],
+          F02: ["F01", "F03"],
+          F03: ["F02", "F04"],
+          F04: ["F01", "F03"],
+        };
+        function findPath(from, to) {
+          const queue = [[from]],
+            visited = new Set();
+          while (queue.length) {
+            const path = queue.shift(),
+              last = path.at(-1);
+            if (last === to) return path;
+            if (visited.has(last)) continue;
+            visited.add(last);
+            for (const neighbor of GRAPH[last] ?? []) queue.push([...path, neighbor]);
+          }
+          return [];
+        }
+        function availableSeats(state, trip) {
+          return (
+            trip.seats -
+            state.bookings
+              .filter((b) => b.tripId === trip.id && b.status === "confirmee")
+              .reduce((n, b) => n + b.seats, 0)
+          );
+        }
+        function workerAvailable(state, worker) {
+          return (
+            worker.trained &&
+            !state.deliveries.some(
+              (d) =>
+                d.workerId === worker.id && ["attribuee", "en_cours"].includes(d.status),
+            )
+          );
+        }
+        function busEta(bus, stopId) {
+          if (bus.status !== "en_ligne") return Infinity;
+          const route = ROUTES.find((r) => r.id === bus.line);
+          if (!route || !route.stops.includes(stopId)) return Infinity;
+          const location = busLocation(bus);
+          let index = route.stops.indexOf(location.previous);
+          if (location.previous === stopId && location.fraction < 0.001) return 0;
+          let minutes = route.minutes[index] * (1 - location.fraction);
+          index = (index + 1) % route.stops.length;
+          while (route.stops[index] !== stopId) {
+            minutes += route.minutes[index];
+            index = (index + 1) % route.stops.length;
+          }
+          return Math.max(1, Math.ceil(minutes));
+        }
+        function nextBuses(state, stopId, lineId) {
+          return state.buses
+            .filter((b) => b.status === "en_ligne" && (!lineId || b.line === lineId))
+            .map((bus) => ({ bus, eta: busEta(bus, stopId) }))
+            .filter((b) => Number.isFinite(b.eta))
+            .sort((a, b) => a.eta - b.eta);
+        }
+        function effectiveSignal(state, signal) {
+          if (!signal.connected)
+            return { ...signal, axis: null, reason: "Hors connexion" };
+          const incidents = state.incidents.filter(
+            (i) => i.status === "active" && i.path.includes(signal.id),
+          );
+          const blockage = incidents.find((i) => i.type === "blocage");
+          if (blockage)
+            return {
+              ...signal,
+              axis: null,
+              reason: "Axe sécurisé",
+              incidentId: blockage.id,
+            };
+          const emergency = incidents.at(-1);
+          if (emergency)
+            return {
+              ...signal,
+              axis: emergency.axis,
+              reason:
+                emergency.type === "ambulance" ? "Priorité ambulance" : "Priorité police",
+              incidentId: emergency.id,
+            };
+          if (state.coordination.enabled && signal.mode === "auto")
+            return {
+              ...signal,
+              axis: state.coordination.axis,
+              duration: Math.min(
+                60,
+                Math.max(20, Math.round(Math.max(signal.queueNS, signal.queueEO) * 1.8)),
+              ),
+              reason: "Onde verte",
+            };
+          if (signal.mode === "auto")
+            return {
+              ...signal,
+              axis: signal.queueNS >= signal.queueEO ? "NS" : "EO",
+              duration: Math.min(
+                60,
+                Math.max(20, Math.round(Math.max(signal.queueNS, signal.queueEO) * 1.8)),
+              ),
+              reason: "Adaptatif",
+            };
+          return { ...signal, reason: "Manuel" };
+        }
+        const text = (value, min, max, label) => {
+          const s = String(value ?? "").trim();
+          if (s.length < min || s.length > max)
+            throw new Error(`${label} : ${min} à ${max} caractères requis.`);
+          return s;
+        };
+        const number = (value, min, max, label, integer = true) => {
+          if (value === "" || value === null || value === undefined)
+            throw new Error(`${label} est requis.`);
+          const n = Number(value);
+          if (
+            !Number.isFinite(n) ||
+            (integer && !Number.isInteger(n)) ||
+            n < min ||
+            n > max
+          )
+            throw new Error(`${label} doit être compris entre ${min} et ${max}.`);
+          return n;
+        };
+        function person(payload) {
+          const name = text(payload.name, 2, 60, "Le nom"),
+            phone = text(payload.phone, 7, 22, "Le téléphone");
+          if (!/^[+\d ()-]+$/.test(phone))
+            throw new Error("Indiquez un numéro de téléphone valide.");
+          return { name, phone };
+        }
+        function item(list, id, label) {
+          const found = list.find((i) => i.id === id);
+          if (!found) throw new Error(`${label} introuvable.`);
+          return found;
+        }
+        const uid = (prefix) =>
+          `${prefix}${globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`}`;
+        function applyAction(previous, action, now = new Date()) {
+          const state = upgradeTransport(previous),
+            p = action.payload ?? {};
+          let message = "",
+            module = "supervision";
+          switch (action.type) {
+            case "profile":
+              state.profile = person(p);
+              message = "Profil local enregistré.";
+              break;
+            case "plan": {
+              const signal = item(state.signals, p.id, "Carrefour");
+              if (!["auto", "manuel"].includes(p.mode) || !["NS", "EO"].includes(p.axis))
+                throw new Error("Plan de feux invalide.");
+              signal.queueNS = number(p.queueNS, 0, 300, "La file nord–sud");
+              signal.queueEO = number(p.queueEO, 0, 300, "La file est–ouest");
+              signal.mode = p.mode;
+              signal.axis = p.axis;
+              signal.duration = number(p.duration, 10, 120, "La durée du vert");
+              message = `Plan ${p.mode === "auto" ? "adaptatif" : "manuel"} appliqué à ${signal.name}.`;
+              module = "feux";
+              break;
+            }
+            case "coordinate": {
+              if (!["NS", "EO"].includes(p.axis))
+                throw new Error("Axe de coordination invalide.");
+              state.coordination = { enabled: Boolean(p.enabled), axis: p.axis };
+              message = p.enabled
+                ? `Onde verte activée sur l’axe ${p.axis === "NS" ? "nord–sud" : "est–ouest"}.`
+                : "Coordination désactivée : plans adaptatifs individuels.";
+              module = "feux";
+              break;
+            }
+            case "incident": {
+              if (!["ambulance", "police", "blocage"].includes(p.type))
+                throw new Error("Type d’événement invalide.");
+              item(state.signals, p.from, "Carrefour de départ");
+              item(state.signals, p.to, "Carrefour d’arrivée");
+              if (!["NS", "EO"].includes(p.axis)) throw new Error("Sélectionnez un axe.");
+              const path = p.type === "blocage" ? [p.from] : findPath(p.from, p.to);
+              state.incidents.push({
+                id: uid("U"),
+                type: p.type,
+                position: p.from,
+                destination: p.type === "blocage" ? p.from : p.to,
+                axis: p.axis,
+                path,
+                status: "active",
+                createdAt: now.toISOString(),
+              });
+              message =
+                p.type === "blocage"
+                  ? "Blocage signalé : carrefour placé en sécurité dans la démo."
+                  : `Corridor prioritaire ${p.type} activé sur ${path.length} carrefour${path.length > 1 ? "s" : ""}.`;
+              module = "feux";
+              break;
+            }
+            case "resolveIncident": {
+              const incident = item(state.incidents, p.id, "Alerte");
+              incident.status = "resolue";
+              incident.resolvedAt = now.toISOString();
+              message =
+                "Alerte clôturée. Le plan normal reprend sur les carrefours libérés.";
+              module = "feux";
+              break;
+            }
+            case "stopCount": {
+              const stop = item(state.stops, p.id, "Arrêt");
+              const lineId = p.lineId ?? servedLines(stop.id)[0].id;
+              if (!servedLines(stop.id).some((r) => r.id === lineId))
+                throw new Error("Cette ligne ne dessert pas cet arrêt.");
+              stop.waitingByLine[lineId] = number(
+                p.waiting,
+                0,
+                500,
+                "Le nombre de voyageurs",
+              );
+              stop.waiting = stopTotal(stop);
+              message = `Affluence mise à jour à ${stop.name}, ligne ${lineId}, vers ${directionAt(lineId, stop.id)}.`;
+              module = "bus";
+              break;
+            }
+            case "dispatchBus": {
+              const bus = item(state.buses, p.busId, "Bus"),
+                stop = item(state.stops, p.stopId, "Arrêt");
+              if (bus.status !== "reserve") throw new Error("Ce bus a déjà été affecté.");
+              bus.status = "en_ligne";
+              bus.targetStop = stop.id;
+              const route = ROUTES.find((r) => r.id === bus.line),
+                index = route.stops.indexOf(stop.id);
+              if (index < 0) throw new Error("Cet arrêt n’est pas sur la ligne du bus.");
+              bus.progress = (index - 1 + route.stops.length) % route.stops.length;
+              message = `${bus.id} · ${bus.line} envoyé à ${stop.name}, vers ${directionAt(bus.line, stop.id)}.`;
+              module = "bus";
+              break;
+            }
+            case "busCount": {
+              const bus = item(state.buses, p.id, "Bus");
+              bus.passagers = number(
+                p.passagers,
+                0,
+                bus.capacity,
+                "Le nombre de passagers",
+              );
+              message = `Comptage mis à jour pour ${bus.id}.`;
+              module = "bus";
+              break;
+            }
+            case "boardBus": {
+              const bus = item(state.buses, p.busId, "Bus"),
+                stop = item(state.stops, p.stopId, "Arrêt");
+              if (bus.status !== "en_ligne")
+                throw new Error("Ce bus n’est pas en service.");
+              if (
+                bus.lastBoardedStop === stop.id &&
+                Math.abs(bus.progress - Math.round(bus.progress)) < 0.001
+              )
+                throw new Error("Cet embarquement a déjà été enregistré.");
+              const route = ROUTES.find((r) => r.id === bus.line),
+                index = route.stops.indexOf(stop.id);
+              if (index < 0) throw new Error("Cet arrêt n’est pas desservi par ce bus.");
+              const count = Math.min(
+                waitingFor(stop, bus.line),
+                bus.capacity - bus.passagers,
+              );
+              if (count <= 0)
+                throw new Error("Aucune place disponible ou aucun voyageur à embarquer.");
+              stop.waitingByLine[bus.line] -= count;
+              stop.waiting = stopTotal(stop);
+              bus.passagers += count;
+              bus.progress = index;
+              bus.lastBoardedStop = stop.id;
+              bus.targetStop = null;
+              message = `${count} voyageur${count > 1 ? "s" : ""} embarqué${count > 1 ? "s" : ""} à ${stop.name} dans ${bus.id}.`;
+              module = "bus";
+              break;
+            }
+            case "moveBuses": {
+              for (const bus of state.buses)
+                if (bus.status === "en_ligne")
+                  bus.progress =
+                    (bus.progress + 0.35) %
+                    ROUTES.find((r) => r.id === bus.line).stops.length;
+              message = "Positions de démonstration avancées sur les lignes.";
+              module = "bus";
+              break;
+            }
+            case "publishTrip": {
+              const profile = person(p);
+              if (
+                !QUARTERS.includes(p.from) ||
+                !QUARTERS.includes(p.to) ||
+                p.from === p.to
+              )
+                throw new Error("Choisissez deux quartiers différents.");
+              const departure = new Date(`${p.date}T${p.time}`);
+              if (!Number.isFinite(departure.getTime()) || departure <= now)
+                throw new Error("Choisissez un départ dans le futur.");
+              const seats = number(p.seats, 1, 6, "Le nombre de places"),
+                price = number(p.price, 0, 100000, "Les frais par personne");
+              state.profile = profile;
+              state.trips.unshift({
+                id: uid("T"),
+                driver: profile.name,
+                phone: profile.phone,
+                from: p.from,
+                to: p.to,
+                date: p.date,
+                time: p.time,
+                seats,
+                price,
+                owner: true,
+                status: "ouvert",
+              });
+              message = "Trajet publié dans votre espace local.";
+              module = "covoiturage";
+              break;
+            }
+            case "bookTrip": {
+              const trip = item(state.trips, p.tripId, "Trajet"),
+                profile = person(p);
+              if (trip.owner) throw new Error("Vous êtes le conducteur de ce trajet.");
+              if (
+                trip.status !== "ouvert" ||
+                new Date(`${trip.date}T${trip.time}`) <= now
+              )
+                throw new Error("Ce trajet n’est plus réservable.");
+              if (
+                state.bookings.some(
+                  (b) => b.tripId === trip.id && b.status === "confirmee",
+                )
+              )
+                throw new Error("Vous avez déjà une réservation sur ce trajet.");
+              const seats = number(p.seats, 1, 6, "Le nombre de places");
+              if (seats > availableSeats(state, trip))
+                throw new Error("Il ne reste pas assez de places.");
+              state.profile = profile;
+              state.bookings.push({
+                id: uid("R"),
+                tripId: trip.id,
+                seats,
+                name: profile.name,
+                status: "confirmee",
+                createdAt: now.toISOString(),
+                payment: ["MVola", "Orange Money", "Airtel Money"].includes(p.payment)
+                  ? p.payment
+                  : null,
+              });
+              message = `Réservation locale confirmée : ${seats} place${seats > 1 ? "s" : ""}.`;
+              module = "covoiturage";
+              break;
+            }
+            case "cancelBooking":
+              item(state.bookings, p.id, "Réservation").status = "annulee";
+              message = "Réservation annulée, places remises à disposition.";
+              module = "covoiturage";
+              break;
+            case "cancelTrip": {
+              const trip = item(state.trips, p.id, "Trajet");
+              if (!trip.owner)
+                throw new Error("Vous ne pouvez annuler que vos propres trajets.");
+              trip.status = "annule";
+              for (const booking of state.bookings)
+                if (booking.tripId === trip.id) booking.status = "annulee";
+              message = "Votre trajet a été annulé.";
+              module = "covoiturage";
+              break;
+            }
+            case "registerWorker": {
+              const profile = person(p);
+              if (!PROFESSIONS.includes(p.profession))
+                throw new Error("Choisissez un métier.");
+              if (
+                state.workers.some(
+                  (w) => w.phone.replace(/\D/g, "") === profile.phone.replace(/\D/g, ""),
+                )
+              )
+                throw new Error("Ce numéro est déjà inscrit dans l’équipe.");
+              state.workers.push({
+                id: uid("W"),
+                ...profile,
+                profession: p.profession,
+                fromCart: Boolean(p.fromCart),
+                trained: false,
+                cooperative: "Andeha Livraison",
+              });
+              message = "Inscription ajoutée. Le parcours de formation peut commencer.";
+              module = "livraison";
+              break;
+            }
+            case "trainWorker":
+              item(state.workers, p.id, "Membre").trained = true;
+              message = "Formation validée : ce membre peut recevoir une mission.";
+              module = "livraison";
+              break;
+            case "createDelivery": {
+              const from = text(p.from, 2, 100, "Le retrait"),
+                to = text(p.to, 2, 100, "La destination");
+              if (from.toLowerCase() === to.toLowerCase())
+                throw new Error("Le retrait et la destination doivent être différents.");
+              state.deliveries.unshift({
+                id: uid("D"),
+                from,
+                to,
+                parcel: text(p.parcel, 2, 80, "Le colis"),
+                fee: number(p.fee, 0, 200000, "La rémunération"),
+                status: "a_attribuer",
+                workerId: null,
+                customer: true,
+              });
+              message = "Course créée et disponible pour attribution.";
+              module = "livraison";
+              break;
+            }
+            case "assignDelivery": {
+              const delivery = item(state.deliveries, p.id, "Course"),
+                worker = item(state.workers, p.workerId, "Membre");
+              if (delivery.status !== "a_attribuer")
+                throw new Error("Cette course a déjà été attribuée.");
+              if (!workerAvailable(state, worker))
+                throw new Error("Ce membre est occupé ou sa formation reste à valider.");
+              delivery.workerId = worker.id;
+              delivery.status = "attribuee";
+              message = `Course attribuée à ${worker.name}.`;
+              module = "livraison";
+              break;
+            }
+            case "startDelivery": {
+              const delivery = item(state.deliveries, p.id, "Course");
+              if (delivery.status !== "attribuee")
+                throw new Error("Attribuez cette course avant de la démarrer.");
+              delivery.status = "en_cours";
+              message = "Course démarrée.";
+              module = "livraison";
+              break;
+            }
+            case "finishDelivery": {
+              const delivery = item(state.deliveries, p.id, "Course");
+              if (delivery.status !== "en_cours")
+                throw new Error("Cette course n’est pas en cours.");
+              delivery.status = "livree";
+              delivery.completedAt = now.toISOString();
+              message = "Livraison terminée. Le membre est à nouveau disponible.";
+              module = "livraison";
+              break;
+            }
+            case "payDelivery": {
+              const delivery = item(state.deliveries, p.id, "Course");
+              if (delivery.status !== "livree")
+                throw new Error("Attendez la livraison avant de valider le paiement.");
+              if (delivery.payment)
+                throw new Error("Le paiement de cette course est déjà enregistré.");
+              if (!["MVola", "Orange Money", "Airtel Money"].includes(p.method))
+                throw new Error("Choisissez un moyen de paiement.");
+              delivery.payment = {
+                method: p.method,
+                at: now.toISOString(),
+                simulation: true,
+              };
+              message = "Paiement de démonstration enregistré. Aucun débit réel.";
+              module = "livraison";
+              break;
+            }
+            case "settleWorker": {
+              const worker = item(state.workers, p.id, "Membre");
+              const courses = state.deliveries.filter(
+                (d) =>
+                  d.workerId === worker.id &&
+                  d.status === "livree" &&
+                  d.payment &&
+                  !d.settledAt,
+              );
+              if (!courses.length)
+                throw new Error("Aucune course payée à verser à ce membre.");
+              for (const delivery of courses) delivery.settledAt = now.toISOString();
+              message = `Versement de démonstration enregistré pour ${worker.name}. Aucun transfert réel.`;
+              module = "livraison";
+              break;
+            }
+            default:
+              throw new Error("Action inconnue.");
+          }
+          state.updatedAt = now.toISOString();
+          state.journal.unshift({
+            id: uid("J"),
+            text: message,
+            at: state.updatedAt,
+            module,
+          });
+          state.journal = state.journal.slice(0, 50);
+          return { state, message };
+        }
+        function exportContract(state) {
+          return {
+            schema_version: 2,
+            source: "demonstration_locale",
+            exported_at: new Date().toISOString(),
+            positions_indicatives: true,
+            feux: state.signals.map((s) => {
+              const f = effectiveSignal(state, s);
+              return {
+                id: f.id,
+                nom: f.name,
+                etat: f.axis ? `vert_${f.axis.toLowerCase()}` : "rouge",
+                duree: f.duration,
+                file_attente: { nord_sud: f.queueNS, est_ouest: f.queueEO },
+                mode: f.mode,
+                connecte: f.connected,
+                position: f.position,
+              };
+            }),
+            bus: state.buses.map((b) => {
+              const route = ROUTES.find((r) => r.id === b.line);
+              return {
+                id: b.id,
+                position: {
+                  arret_precedent: route.stops[Math.floor(b.progress)],
+                  progression: b.progress % 1,
+                  latitude: busLocation(b).lat,
+                  longitude: busLocation(b).lng,
+                  prochain_arret: busLocation(b).next,
+                },
+                passagers: b.passagers,
+                capacite: b.capacity,
+                ligne: b.line,
+                statut: b.status,
+                arret_cible: b.targetStop,
+              };
+            }),
+            arrets: state.stops.map((s) => ({
+              id: s.id,
+              nom: s.name,
+              voyageurs: stopTotal(s),
+              files_par_ligne: servedLines(s.id).map((r) => ({
+                ligne: r.id,
+                direction: directionAt(r.id, s.id),
+                voyageurs: waitingFor(s, r.id),
+              })),
+              arrivees: nextBuses(state, s.id).map(({ bus, eta }) => ({
+                bus_id: bus.id,
+                dans_minutes: eta,
+              })),
+            })),
+            urgences: state.incidents.map((i) => ({
+              id: i.id,
+              type: i.type,
+              position: i.position,
+              destination: i.destination,
+              carrefours: i.path,
+              statut: i.status,
+            })),
+            covoiturage: { trajets: state.trips, reservations: state.bookings },
+            livraison: { equipe: state.workers, courses: state.deliveries },
+          };
+        }
+        function isValidState(state) {
+          return (
+            state?.version === 3 &&
+            state.profile &&
+            typeof state.profile.name === "string" &&
+            state.coordination &&
+            Array.isArray(state.signals) &&
+            state.signals.length === 4 &&
+            state.signals.every(
+              (f) =>
+                GRAPH[f.id] && Number.isFinite(f.queueNS) && Number.isFinite(f.queueEO),
+            ) &&
+            [
+              "buses",
+              "stops",
+              "trips",
+              "bookings",
+              "workers",
+              "deliveries",
+              "incidents",
+              "journal",
+            ].every((k) => Array.isArray(state[k]))
+          );
+        }
+
+        return {
+          STORAGE_KEY,
+          QUARTERS,
+          STOP_LOCATIONS,
+          ROUTES,
+          TRAFFIC_LINKS,
+          servedLines,
+          directionAt,
+          waitingFor,
+          stopTotal,
+          busLocation,
+          upgradeTransport,
+          congestion,
+          PROFESSIONS,
+          localDate,
+          createDemoState,
+          findPath,
+          availableSeats,
+          workerAvailable,
+          busEta,
+          nextBuses,
+          effectiveSignal,
+          applyAction,
+          exportContract,
+          isValidState,
+        };
+      })();
+      // Icônes, liens et champs de formulaire
+      modules.ui = (() => {
+        const ICONS = {
+          home: "m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7",
+          light: "M8 3h8v15H8zM12 18v4M11.9 6h.2m-.2 4h.2m-.2 4h.2",
+          bus: "M5 4h14v15H5zM5 11h14M8 19v3m8-3v3M9 7h6M8 15h.1m7.8 0h.1",
+          car: "m4 10 3-6h10l3 6v9H4zM4 11h16M7 15h2m6 0h2M7 19v2m10-2v2",
+          box: "m3 7 9-4 9 4v11l-9 4-9-4zM3 7l9 5 9-5M12 12v10M8 5l9 5",
+          chart: "M4 3v18h18M8 16v-4m5 4V8m5 8V5",
+          arrow: "M5 12h14m-5-5 5 5-5 5",
+          down: "M12 5v14m-5-5 5 5 5-5",
+          play: "m8 4 12 8-12 8z",
+          chevron: "m6 9 6 6 6-6",
+          check: "m5 12 4 4L19 6",
+          clock: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2",
+          users:
+            "M16 21v-3a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v3M13 3a4 4 0 1 1 0 8M22 21v-3a4 4 0 0 0-3-3.9M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
+          location:
+            "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+          briefcase: "M3 7h18v14H3zM8 7V3h8v4M3 12h18M10 12v3h4v-3",
+          shield: "M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zM9 12l2 2 4-4",
+          alert: "m12 3 10 18H2zM12 9v5m0 3h.01",
+          sun: "M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 1.4 1.4m10 10 1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
+          moon: "M20.5 13a8.5 8.5 0 1 1-9.5-9.5A6.5 6.5 0 0 0 20.5 13Z",
+          search: "M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0",
+          database:
+            "M21 6c0 2-4 4-9 4S3 8 3 6s4-4 9-4 9 2 9 4ZM3 6v12c0 2 4 4 9 4s9-2 9-4V6M3 12c0 2 4 4 9 4s9-2 9-4",
+          phone: "M7 2h10v20H7zM11 18h2",
+          plus: "M12 5v14M5 12h14",
+        };
+        const icon = (name) =>
+          `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name] || ICONS.arrow}"/></svg>`;
+        const esc = (value) =>
+          String(value ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+                c
+              ],
+          );
+        const BASE = "";
+        const url = (path = "") => `#/${path}`;
+        const link = (path, label, kind = "primary", ic = "arrow") =>
+          `<a class="button button-${kind}" href="${url(path)}">${label}${ic ? icon(ic) : ""}</a>`;
+        const button = (label, action, extra = "", kind = "primary", ic = "") =>
+          `<button type="button" class="button button-${kind}" data-action="${action}" ${extra}>${ic ? icon(ic) : ""}${label}</button>`;
+        const badge = (label, tone = "green") =>
+          `<span class="badge ${tone}">${label}</span>`;
+        const MODULES = [
+          { id: "bus", icon: "bus", name: "Bus" },
+          { id: "covoiturage", icon: "car", name: "Covoiturage" },
+          { id: "emploi", icon: "box", name: "Livraison & emploi" },
+          { id: "trafic", icon: "light", name: "Trafic" },
+          { id: "supervision", icon: "chart", name: "Supervision" },
+        ];
+        function route() {
+          return location.hash.startsWith("#/")
+            ? location.hash.slice(2).replace(/\/$/, "")
+            : "";
+        }
+        function heading(kicker, title, description = "", aside = "") {
+          return `<div class="page-heading"><div>${kicker ? `<p class="eyebrow">${kicker}</p>` : ""}<h1 id="page-title" tabindex="-1">${title}</h1>${description ? `<p class="page-description">${description}</p>` : ""}</div>${aside}</div>`;
+        }
+        function roles(items) {
+          const current = route();
+          return `<nav class="role-tabs" aria-label="Vues du service">${items.map(([path, label, symbol]) => `<a href="${url(path)}" ${current === path ? 'aria-current="page"' : ""}>${icon(symbol)}${label}</a>`).join("")}</nav>`;
+        }
+        const busRoles = () =>
+          roles([
+            ["bus", "Prochains bus", "users"],
+            ["bus/gestion", "Gestion", "bus"],
+            ["bus/arret", "Écran d’arrêt", "clock"],
+          ]);
+        const jobRoles = () =>
+          roles([
+            ["emploi/livraisons", "Envoyer un colis", "box"],
+            ["emploi", "Se former", "briefcase"],
+            ["emploi/charretier", "Mes courses", "car"],
+            ["emploi/cooperative", "Coopérative", "users"],
+          ]);
+        const rideRoles = () =>
+          roles([
+            ["covoiturage", "Chercher", "search"],
+            ["covoiturage/conducteur", "Proposer", "car"],
+          ]);
+        function field(label, name, value = "", type = "text", attrs = "") {
+          return `<label class="field"><span>${label}</span><input name="${name}" type="${type}" value="${esc(value)}" ${attrs}/></label>`;
+        }
+        function select(label, name, values, chosen) {
+          return `<label class="field"><span>${label}</span><select name="${name}">${values
+            .map((v) => {
+              const [value, text] = Array.isArray(v) ? v : [v, v];
+              return `<option value="${esc(value)}" ${String(value) === String(chosen) ? "selected" : ""}>${esc(text)}</option>`;
+            })
+            .join("")}</select></label>`;
+        }
+        function panel(title, body, subtitle = "", cls = "") {
+          return `<section class="panel ${cls}"><div class="panel-heading"><div><h2>${title}</h2>${subtitle ? `<p>${subtitle}</p>` : ""}</div></div><div class="panel-body">${body}</div></section>`;
+        }
+        function disclosure(id, title, body, cls = "") {
+          return `<details class="panel disclosure ${cls}" data-section="${id}"><summary>${title}${icon("chevron")}</summary><div class="panel-body">${body}</div></details>`;
+        }
+        function sampleNote(text) {
+          return `<p class="sample-note">Simulation · ${text}</p>`;
+        }
+        function stat(value, label, detail, ic) {
+          return `<article class="stat-card"><div class="stat-label">${label}${icon(ic)}</div><strong>${value}</strong>${detail ? `<span>${detail}</span>` : ""}</article>`;
+        }
+
+        return {
+          icon,
+          esc,
+          BASE,
+          url,
+          link,
+          button,
+          badge,
+          MODULES,
+          route,
+          heading,
+          roles,
+          busRoles,
+          jobRoles,
+          rideRoles,
+          field,
+          select,
+          panel,
+          disclosure,
+          sampleNote,
+          stat,
+        };
+      })();
+      // État de la maquette et sauvegarde locale
+      modules.data = (() => {
+        const {
+          STORAGE_KEY,
+          createDemoState,
+          isValidState,
+          upgradeTransport,
+          applyAction,
+          localDate,
+        } = modules.store;
+
+        let state = createDemoState();
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (isValidState(saved)) state = upgradeTransport(saved);
+        } catch {
+          /* A fresh demonstration remains available if storage is unavailable. */
+        }
+
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const ui = {
+          steps: {},
+          line: "L1",
+          stop: "S2",
+          selectedSignal: "F01",
+          trip: {
+            from: "Anosy",
+            to: "Analakely",
+            date: localDate(tomorrow),
+            seats: "1",
+          },
+          selectedTrip: null,
+          workerId: "W01",
+          deliveryId: null,
+        };
+        const getState = () => state;
+        function dispatch(type, payload) {
+          const result = applyAction(state, { type, payload });
+          state = result.state;
+          let persisted = true;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch {
+            persisted = false;
+          }
+          return { ...result, persisted };
+        }
+
+        return { ui, getState, dispatch };
+      })();
+      // Page d’accueil
+      modules.home = (() => {
+        const { icon, url, select, field } = modules.ui;
+        const { nextBuses, STOP_LOCATIONS, QUARTERS, localDate } = modules.store;
+
+        const services = [
+          ["bus", "bus", "Prendre le bus", "Les prochains passages à votre arrêt."],
+          [
+            "covoiturage/conducteur",
+            "car",
+            "Proposer un trajet",
+            "Partagez la route et les frais.",
+          ],
+          [
+            "emploi/livraisons",
+            "box",
+            "Envoyer un colis",
+            "Une livraison entre vos quartiers.",
+          ],
+        ];
+        const professional = [
+          ["trafic", "light", "Trafic"],
+          ["bus/gestion", "bus", "Gestion des bus"],
+          ["emploi/cooperative", "box", "Coopérative"],
+          ["supervision", "chart", "Supervision"],
+          ["emploi", "briefcase", "Formation & emploi"],
+        ];
+
+        function renderHome(state, ui) {
+          const [arrival] = nextBuses(state, ui.stop);
+          const wait = !arrival
+            ? "Aucun passage prévu"
+            : arrival.eta === 0
+              ? "À l’arrêt"
+              : `Dans ${arrival.eta} min`;
+          return `<section class="home-hero" aria-labelledby="page-title">
+    <p class="home-location">${icon("location")} Antananarivo</p>
+    <h1 id="page-title" tabindex="-1">On va où<br />aujourd’hui ?</h1>
+    <p class="home-description">Un trajet à partager. Un bus à prendre. C’est parti.</p>
+    <div class="home-booking">
+      <div class="booking-heading"><span>${icon("car")} Covoiturage</span><a href="${url("covoiturage/conducteur")}">Je conduis ${icon("arrow")}</a></div>
+      <form data-form="home-search" class="home-search">
+        <div class="home-route-fields">
+          ${select("Départ", "from", QUARTERS, ui.trip.from)}
+          ${select("Destination", "to", QUARTERS, ui.trip.to)}
+        </div>
+        <div class="home-trip-options">
+          ${field("Date", "date", ui.trip.date, "date", `min="${localDate()}" required`)}
+          ${select("Passagers", "seats", [1, 2, 3, 4, 5, 6], ui.trip.seats)}
+          <button class="button button-primary" type="submit">Trouver un trajet ${icon("arrow")}</button>
+        </div>
+      </form>
+      <p class="home-booking-note">Trajets et réservations de démonstration, sans paiement réel.</p>
+    </div>
+  </section>
+  <section class="home-services" aria-labelledby="services-title">
+    <div class="home-section-heading"><h2 id="services-title">Et sinon ?</h2><span>Vos services au quotidien</span></div>
+    <div class="resident-services">${services
+      .map(
+        ([path, symbol, title, description]) => `
+      <a class="service-card" href="${url(path)}"><span class="service-icon">${icon(symbol)}</span>
+      <div><h3>${title}</h3><p>${description}</p></div>${icon("arrow")}</a>`,
+      )
+      .join("")}</div>
+    <a class="home-bus-preview" href="${url("bus")}">
+      <span class="service-icon">${icon("clock")}</span>
+      <span><strong>Prochain bus · ${STOP_LOCATIONS[ui.stop].name}</strong><small>${arrival ? `Ligne ${arrival.bus.line} · ` : ""}Horaires simulés</small></span>
+      <strong class="home-bus-wait">${wait}</strong>${icon("arrow")}
+    </a>
+  </section>
+  <section class="operator-services" id="professionnels" aria-labelledby="operators-title">
+    <div class="home-section-heading"><h2 id="operators-title">Vous faites bouger la ville ?</h2><span>Espace professionnel</span></div>
+    <div class="operator-links">${professional.map(([path, symbol, title]) => `<a href="${url(path)}">${icon(symbol)}<span>${title}</span>${icon("arrow")}</a>`).join("")}</div>
+  </section>`;
+        }
+
+        return { renderHome };
+      })();
+      // Gestion du trafic
+      modules.traffic = (() => {
+        const {
+          heading,
+          icon,
+          esc,
+          badge,
+          button,
+          disclosure,
+          field,
+          select,
+          panel,
+          stat,
+          sampleNote,
+        } = modules.ui;
+        const { effectiveSignal, congestion } = modules.store;
+
+        function renderTraffic(state, ui) {
+          const selected =
+            state.signals.find((s) => s.id === ui.selectedSignal) || state.signals[0];
+          const effective = effectiveSignal(state, selected);
+          const alerts = state.incidents.filter((i) => i.status === "active");
+          const signals = state.signals.map((s) => [s.id, s.name]);
+          const axis = [
+            ["NS", "Nord–sud"],
+            ["EO", "Est–ouest"],
+          ];
+          return `${heading("Trafic", "Gérer les feux", "Choisissez un carrefour pour ajuster ses feux.")}
+    <div class="stats-grid">
+      ${stat(`${state.signals.filter((s) => s.connected).length} / ${state.signals.length}`, "Feux connectés", "", "light")}
+      ${stat(alerts.length, "Alertes actives", "", "alert")}
+      ${stat(state.signals.filter((s) => congestion(state, s).level === "high").length, "Carrefours chargés", "", "car")}
+    </div>
+    <div class="content-split wide-left">
+      ${panel(
+        "Carte des carrefours",
+        `<div id="mobility-map" class="mobility-map" aria-label="Carte des carrefours"></div><div class="map-toolbar"><div class="legend-inline"><span><i class="green"></i>Fluide</span><span><i class="orange"></i>Ralenti</span><span><i class="red"></i>Chargé / bloqué</span></div>${button("Recentrer", "recenter", "", "quiet")}</div><p id="map-status" class="sample-note" role="status">Chargement de la carte…</p><div class="junction-list">${state.signals
+          .map((signal) => {
+            const traffic = congestion(state, signal);
+            const tone = { low: "green", medium: "orange", high: "red" }[traffic.level];
+            return `<button class="junction-choice ${selected.id === signal.id ? "selected" : ""}" data-action="signal" data-id="${signal.id}" type="button" aria-pressed="${selected.id === signal.id}"><strong>${esc(signal.name)}</strong>${badge(traffic.label, tone)}</button>`;
+          })
+          .join("")}</div>`,
+        "",
+        "map-panel",
+      )}
+      <aside class="panel inspector"><p class="eyebrow">Carrefour sélectionné</p><h2>${esc(selected.name)}</h2>${badge(effective.reason, effective.axis ? "green" : "red")}
+        <div class="phase-summary"><span>Nord–sud <b class="${effective.axis === "NS" ? "green" : "red"}">${effective.axis === "NS" ? "Vert" : "Rouge"}</b></span><span>Est–ouest <b class="${effective.axis === "EO" ? "green" : "red"}">${effective.axis === "EO" ? "Vert" : "Rouge"}</b></span><span>Vert effectif <strong>${effective.axis ? `${effective.duration} s` : "Suspendu"}</strong></span></div>
+        <form class="form-stack" data-form="plan"><input type="hidden" name="id" value="${selected.id}"/>
+          ${select(
+            "Mode du carrefour",
+            "mode",
+            [
+              ["auto", "Adaptatif"],
+              ["manuel", "Manuel"],
+            ],
+            selected.mode,
+          )}
+          <div class="field-row">${field("File nord–sud", "queueNS", selected.queueNS, "number", 'min="0" max="300" required')}${field("File est–ouest", "queueEO", selected.queueEO, "number", 'min="0" max="300" required')}</div>
+          <div data-manual-fields ${selected.mode === "auto" ? "hidden" : ""}>${select("Axe au vert", "axis", axis, selected.axis)}${field("Durée du vert (s)", "duration", selected.duration, "number", 'min="10" max="120" required')}</div>
+          <button type="submit" class="button button-primary">Appliquer le réglage ${icon("check")}</button>
+        </form>
+      </aside>
+    </div>
+    ${alerts.length ? panel("Alertes actives", alerts.map((alert) => `<div class="list-row"><div><strong>${{ blocage: "Blocage", ambulance: "Ambulance", police: "Police" }[alert.type]}</strong><p class="muted">${alert.path.map((id) => esc(state.signals.find((signal) => signal.id === id)?.name)).join(" → ")}</p></div>${button("Clôturer", "resolve-incident", `data-id="${esc(alert.id)}"`, "quiet")}</div>`).join(""), "", "section-gap") : ""}
+    <div class="secondary-tools section-gap">
+      ${disclosure(
+        "coordinate",
+        "Coordination des feux",
+        `<form class="form-stack" data-form="coordinate">${select(
+          "Coordination du réseau",
+          "enabled",
+          [
+            ["true", "Onde verte activée"],
+            ["false", "Gestion indépendante"],
+          ],
+          String(state.coordination.enabled),
+        )}${select("Axe prioritaire", "axis", axis, state.coordination.axis)}<button type="submit" class="button button-quiet">Appliquer au réseau</button></form>`,
+      )}
+      ${disclosure(
+        "incident",
+        "Signaler une urgence ou un blocage",
+        `<form class="form-stack" data-form="incident">${select(
+          "Type de signalement",
+          "type",
+          [
+            ["ambulance", "Ambulance"],
+            ["police", "Police"],
+            ["blocage", "Blocage de la route"],
+          ],
+          "ambulance",
+        )}<div class="field-row">${select("Carrefour de départ", "from", signals, selected.id)}<div data-incident-destination>${select("Carrefour d’arrivée", "to", signals, "F03")}</div></div>${select("Axe du passage", "axis", axis, "NS")}<button type="submit" class="button button-primary">Enregistrer le signalement ${icon("check")}</button></form>`,
+      )}
+    </div>
+    ${sampleNote("Ces réglages n’agissent sur aucun feu réel.")}`;
+        }
+
+        return { renderTraffic };
+      })();
+      // Bus et arrêts
+      modules.transport = (() => {
+        const {
+          heading,
+          icon,
+          button,
+          disclosure,
+          field,
+          select,
+          panel,
+          stat,
+          busRoles,
+          sampleNote,
+        } = modules.ui;
+        const {
+          ROUTES,
+          STOP_LOCATIONS,
+          nextBuses,
+          waitingFor,
+          directionAt,
+          servedLines,
+          busLocation,
+        } = modules.store;
+
+        function selection(state, ui) {
+          const line = ROUTES.find((r) => r.id === ui.line) || ROUTES[0];
+          if (!line.stops.includes(ui.stop)) ui.stop = line.stops[0];
+          return { line, stop: state.stops.find((s) => s.id === ui.stop) };
+        }
+        const lineOptions = ROUTES.map((r) => [r.id, `${r.id} · ${r.name}`]);
+        function choices(line, ui) {
+          return `<div class="field-row">${select("Ligne", "line", lineOptions, line.id)}${select(
+            "Arrêt",
+            "stop",
+            line.stops.map((id) => [id, STOP_LOCATIONS[id].name]),
+            ui.stop,
+          )}</div>`;
+        }
+        function stops(line, ui) {
+          return `<div class="bus-stops">${line.stops.map((id, index) => `<button type="button" data-action="stop" data-id="${id}" class="bus-stop" aria-pressed="${id === ui.stop}"><span>${index + 1}</span><strong>${STOP_LOCATIONS[id].name}</strong><small>${line.minutes[index]} min vers l’arrêt suivant</small></button>`).join("")}</div>`;
+        }
+        function renderBus(state, ui) {
+          const { line, stop } = selection(state, ui);
+          const arrivals = nextBuses(state, stop.id, line.id);
+          const first = arrivals[0];
+          return `${heading("Bus", "Voir le prochain bus")}${busRoles()}
+    <div class="content-split">
+      ${panel("Choisissez votre arrêt", choices(line, ui))}
+      <section class="arrival-card" aria-label="Prochain passage" aria-live="polite">
+        <div class="arrival-top"><span class="line-badge">${line.id}</span><span>${icon("location")}${stop.name}</span></div>
+        <h2>${first ? (first.eta === 0 ? "Bus à l’arrêt" : `Dans <strong>${first.eta} min</strong>`) : "Aucun bus en service"}</h2>
+        <p>Direction ${directionAt(line.id, stop.id)}</p>
+        ${first ? `<div class="arrival-footer"><span>${icon("bus")}${first.bus.id} · ${first.bus.capacity - first.bus.passagers} places libres</span>${arrivals[1] ? `<span>Puis dans ${arrivals[1].eta} min</span>` : ""}</div>` : ""}
+      </section>
+    </div>
+    ${disclosure("bus-stops", `Arrêts de la ligne ${line.id}`, stops(line, ui), "section-gap")}
+    ${sampleNote("Passages estimés, sans suivi GPS réel.")}`;
+        }
+        function renderBusManager(state, ui) {
+          const { line, stop } = selection(state, ui);
+          const buses = state.buses.filter((b) => b.line === line.id);
+          const reserves = buses.filter((b) => b.status === "reserve");
+          const arrivals = nextBuses(state, stop.id, line.id);
+          const demand = waitingFor(stop, line.id);
+          const first = arrivals[0];
+          return `${heading("Bus", "Gérer les lignes", "Consultez l’affluence et envoyez un renfort.")}${busRoles()}
+    <section class="panel selection-panel">${choices(line, ui)}</section>
+    <div class="stats-grid section-gap">${stat(buses.filter((b) => b.status === "en_ligne").length, "Bus en service", "", "bus")}${stat(reserves.length, "Bus de réserve", "", "plus")}${stat(first ? first.bus.capacity - first.bus.passagers : "—", "Places au prochain passage", first ? `${first.bus.id} · ${first.eta} min` : "Pas de bus en service", "users")}</div>
+    <div class="content-split wide-left section-gap">${panel("Positions & parcours", '<div id="mobility-map" class="mobility-map" aria-label="Carte des bus et arrêts de la ligne sélectionnée"></div><div class="map-toolbar"><p id="map-status" class="sample-note" role="status">Chargement du fond de carte…</p>' + button("Recentrer", "recenter", "", "quiet") + "</div>", `${line.id} · ${line.destination}`, "map-panel")}
+    <aside class="panel inspector"><p class="eyebrow">Arrêt sélectionné · ${line.id}</p><h2>${stop.name}</h2><div class="demand-number">${demand}<span>voyageurs en attente</span></div>
+      <form data-form="stop-count" class="form-stack">${field("Actualiser le comptage", "waiting", demand, "number", 'min="0" max="500" required')}<button class="button button-quiet" type="submit">Enregistrer le comptage</button></form>
+      ${
+        reserves.length
+          ? `<form data-form="dispatch" class="form-stack">${select(
+              "Bus de réserve de cette ligne",
+              "busId",
+              reserves.map((b) => [b.id, `${b.id} · ${b.capacity} places`]),
+              reserves[0].id,
+            )}<button class="button button-primary" type="submit">Envoyer un renfort ${icon("plus")}</button></form>`
+          : '<div class="info-box">Aucun bus de réserve disponible sur cette ligne.</div>'
+      }
+    </aside></div>
+    ${panel(
+      "Affluence par arrêt",
+      `<div class="stop-demand-grid">${line.stops
+        .map((id) => {
+          const s = state.stops.find((item) => item.id === id);
+          return `<button type="button" data-action="stop" data-id="${id}" class="junction-choice ${id === stop.id ? "selected" : ""}" aria-pressed="${id === stop.id}"><strong>${s.name}</strong><small>${waitingFor(s, line.id)} voyageurs</small></button>`;
+        })
+        .join("")}</div>`,
+      "",
+      "section-gap",
+    )}
+    ${disclosure(
+      "fleet",
+      `Bus et embarquements · ${line.id}`,
+      `<div class="table-scroll"><table><thead><tr><th>Bus</th><th>Position</th><th>Occupation</th><th>Embarquement</th></tr></thead><tbody>${buses
+        .map((b) => {
+          const at = busLocation(b);
+          const eligible =
+            b.status === "en_ligne" &&
+            b.capacity > b.passagers &&
+            demand > 0 &&
+            !(
+              b.lastBoardedStop === stop.id &&
+              Math.abs(b.progress - Math.round(b.progress)) < 0.001
+            );
+          return `<tr><td><strong>${b.id}</strong>${b.targetStop ? `<small class="block-text">Renfort → ${STOP_LOCATIONS[b.targetStop].name}</small>` : ""}</td><td>${b.status === "reserve" ? "Au dépôt" : `${STOP_LOCATIONS[at.previous].name} → ${STOP_LOCATIONS[at.next].name}`}</td><td>${b.passagers} / ${b.capacity}</td><td>${eligible ? button(`Embarquer à ${stop.name}`, "board", `data-id="${b.id}"`, "quiet") : '<span class="muted">Indisponible</span>'}</td></tr>`;
+        })
+        .join("")}</tbody></table></div>`,
+      "section-gap",
+    )}
+    ${sampleNote("Aucun bus réel n’est mobilisé.")}`;
+        }
+        function renderStopScreen(state, ui) {
+          const stop = state.stops.find((s) => s.id === ui.stop) || state.stops[0];
+          return `${heading("Bus", "Écran d’arrêt")}${busRoles()}
+    <section class="panel selection-panel">${select(
+      "Arrêt affiché",
+      "board-stop",
+      state.stops.map((s) => [s.id, s.name]),
+      stop.id,
+    )}</section>
+    <section class="stop-board section-gap"><div class="board-heading"><div>${icon("location")}<h2>${stop.name}</h2></div><time>${new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</time></div><div class="board-columns"><span>Ligne</span><span>Direction</span><span>Prochain bus</span></div>
+    ${servedLines(stop.id)
+      .map((line) => {
+        const next = nextBuses(state, stop.id, line.id)[0];
+        return `<div class="board-row"><span class="line-badge">${line.id}</span><strong>${directionAt(line.id, stop.id)}<small class="block-text">${next ? next.bus.id : "Pas de service"}</small></strong><span>${next ? (next.eta === 0 ? "À l’arrêt" : `<b>${next.eta}</b> min`) : "—"}</span></div>`;
+      })
+      .join("")}</section>${sampleNote("Horaires de démonstration.")}`;
+        }
+
+        return { renderBus, renderBusManager, renderStopScreen };
+      })();
+      // Covoiturage et réservations
+      modules.rides = (() => {
+        const {
+          heading,
+          icon,
+          esc,
+          badge,
+          button,
+          field,
+          select,
+          panel,
+          rideRoles,
+          sampleNote,
+        } = modules.ui;
+        const { QUARTERS, localDate, availableSeats } = modules.store;
+
+        const money = (value) => `${Number(value).toLocaleString("fr-FR")} Ar`;
+        const date = (value) =>
+          new Date(value + "T12:00:00").toLocaleDateString("fr-FR", {
+            day: "numeric",
+            month: "long",
+          });
+        const modifySearch = () =>
+          button("Modifier la recherche", "step", 'data-step="0"', "quiet");
+
+        function tripSummary(trip) {
+          return `<p class="trip-route">${esc(trip.from)} ${icon("arrow")} ${esc(trip.to)}</p>
+    <p class="trip-details">${esc(trip.driver)} · ${date(trip.date)} à ${esc(trip.time)}</p>`;
+        }
+
+        function searchForm(trip) {
+          return panel(
+            "Votre trajet",
+            `<form data-form="search" class="form-stack">
+    <div class="trip-search">
+      ${select("Départ", "from", QUARTERS, trip.from)}
+      ${select("Arrivée", "to", QUARTERS, trip.to)}
+      ${field("Date", "date", trip.date, "date", `min="${localDate()}" required`)}
+      ${select("Voyageurs", "seats", [1, 2, 3, 4, 5, 6], trip.seats)}
+    </div>
+    <button type="submit" class="button button-primary">${icon("search")}Rechercher</button>
+  </form>`,
+          );
+        }
+
+        function matchingTrips(state, search) {
+          const now = new Date();
+          const results = state.trips.filter(
+            (trip) =>
+              !trip.owner &&
+              trip.status === "ouvert" &&
+              trip.from === search.from &&
+              trip.to === search.to &&
+              trip.date === search.date &&
+              availableSeats(state, trip) >= Number(search.seats) &&
+              new Date(`${trip.date}T${trip.time}`) > now,
+          );
+          if (!results.length)
+            return `<section class="panel empty-state">${icon("search")}<h2>Aucun trajet trouvé</h2><p>Essayez une autre date ou un autre quartier.</p>${modifySearch()}</section>`;
+
+          return `<div class="results-heading"><h2>${results.length} trajet${results.length > 1 ? "s" : ""}</h2>${modifySearch()}</div>
+    <div class="trips-grid">${results
+      .map(
+        (trip) => `
+      <article class="panel trip-card" aria-label="Trajet de ${esc(trip.driver)}">
+        ${tripSummary(trip)}
+        <div class="trip-price"><strong>${money(trip.price)}</strong><span>par personne</span></div>
+        ${badge(`${availableSeats(state, trip)} place(s) libre(s)`, "green")}
+        ${button("Réserver", "choose-trip", `data-id="${esc(trip.id)}"`, "primary", "arrow")}
+      </article>`,
+      )
+      .join("")}</div>`;
+        }
+
+        function bookingForm(state, ui, trip) {
+          return `<div class="content-split">
+    ${panel(
+      "Confirmer la réservation",
+      `<form data-form="booking" class="form-stack">
+      <input type="hidden" name="tripId" value="${esc(trip.id)}" />
+      <div class="field-row">
+        ${field("Votre nom", "name", state.profile.name || "Noro", "text", 'required autocomplete="name"')}
+        ${field("Téléphone", "phone", state.profile.phone || "034 00 000 00", "tel", 'required autocomplete="tel"')}
+      </div>
+      ${select("Paiement simulé", "payment", ["MVola", "Orange Money", "Airtel Money"], ui.payment || "MVola")}
+      <p class="muted small">Aucun débit réel.</p>
+      <button class="button button-primary" type="submit">Confirmer ${icon("check")}</button>
+    </form>`,
+    )}
+    ${panel("Récapitulatif", `${tripSummary(trip)}<div class="total-line"><span>${ui.trip.seats} place(s)</span><strong>${money(trip.price * Number(ui.trip.seats))}</strong></div>${button("Retour aux trajets", "step", 'data-step="1"', "quiet")}`)}
+  </div>`;
+        }
+
+        function renderRides(state, ui) {
+          const selected = state.trips.find((trip) => trip.id === ui.selectedTrip);
+          const current = ui.steps.covoiturage ?? 0;
+          const step = current >= 2 && !selected ? 0 : current;
+          const bookings = state.bookings.filter(
+            (booking) => booking.status === "confirmee",
+          );
+          const booking = bookings.find((item) => item.tripId === selected?.id);
+          let content;
+
+          if (step === 0) content = searchForm(ui.trip);
+          else if (step === 1) content = matchingTrips(state, ui.trip);
+          else if (step === 2) content = bookingForm(state, ui, selected);
+          else
+            content = `<section class="panel confirmation">
+    ${booking ? `<span class="success-mark">${icon("check")}</span><h2>Réservation confirmée</h2>${tripSummary(selected)}<p class="small muted">${booking.seats} place(s) · ${money(selected.price * booking.seats)}</p>` : "<h2>Réservation annulée</h2>"}
+    ${button("Chercher un autre trajet", "step", 'data-step="0"', "quiet")}
+  </section>`;
+
+          return `${heading("Covoiturage", "Trouver un trajet")}${rideRoles()}${content}
+    ${
+      bookings.length
+        ? panel(
+            "Mes réservations",
+            bookings
+              .map((item) => {
+                const trip = state.trips.find((entry) => entry.id === item.tripId);
+                return `<div class="list-row"><div>${tripSummary(trip)}<p class="muted small">${item.seats} place(s) · ${money(item.seats * trip.price)}</p></div>${button("Annuler", "cancel-booking", `data-id="${esc(item.id)}"`, "quiet")}</div>`;
+              })
+              .join(""),
+            "",
+            "section-gap",
+          )
+        : ""
+    }
+    ${sampleNote("Trajets et réservations enregistrés sur cet appareil.")}`;
+        }
+
+        function renderDriver(state, ui) {
+          const own = state.trips.filter((trip) => trip.owner);
+          return `${heading("Covoiturage", "Proposer un trajet")}${rideRoles()}
+    <div class="content-split">
+      ${panel(
+        "Détails du trajet",
+        `<form data-form="publish" class="form-stack">
+        <div class="field-row">${select("Départ", "from", QUARTERS, "Anosy")}${select("Arrivée", "to", QUARTERS, "Analakely")}</div>
+        <div class="field-row">${field("Date", "date", ui.trip.date, "date", `min="${localDate()}" required`)}${field("Heure", "time", "07:30", "time", "required")}</div>
+        <div class="field-row">${field("Places disponibles", "seats", "3", "number", 'min="1" max="6" required')}${field("Participation par personne (Ar)", "price", "2000", "number", 'min="0" max="100000" required')}</div>
+        <div class="field-row">${field("Votre nom", "name", state.profile.name, "text", 'required autocomplete="name"')}${field("Téléphone", "phone", state.profile.phone, "tel", 'required autocomplete="tel"')}</div>
+        <button type="submit" class="button button-primary">Publier le trajet ${icon("plus")}</button>
+      </form>`,
+      )}
+      ${panel("Mes annonces", own.length ? own.map((trip) => `<div class="list-row"><div>${tripSummary(trip)}<p class="muted small">${availableSeats(state, trip)} place(s) · ${money(trip.price)} / pers.</p></div>${trip.status === "ouvert" ? button("Annuler", "cancel-trip", `data-id="${esc(trip.id)}"`, "quiet") : badge("Annulé", "neutral")}</div>`).join("") : '<p class="muted">Aucun trajet publié.</p>')}
+    </div>
+    ${sampleNote("Les annonces restent sur cet appareil.")}`;
+        }
+
+        return { renderRides, renderDriver };
+      })();
+      // Livraisons, coopérative et emploi
+      modules.jobs = (() => {
+        const {
+          heading,
+          icon,
+          esc,
+          badge,
+          button,
+          disclosure,
+          field,
+          select,
+          panel,
+          stat,
+          jobRoles,
+          link,
+          sampleNote,
+        } = modules.ui;
+        const { PROFESSIONS, workerAvailable } = modules.store;
+
+        const money = (value) => `${Number(value).toLocaleString("fr-FR")} Ar`;
+        const statusNames = {
+          a_attribuer: "À attribuer",
+          attribuee: "Attribuée",
+          en_cours: "En cours",
+          livree: "Livrée",
+        };
+        const deliveryStatus = (d) =>
+          badge(
+            statusNames[d.status],
+            d.status === "livree"
+              ? "green"
+              : d.status === "a_attribuer"
+                ? "orange"
+                : "blue",
+          );
+        const course = (d) =>
+          `<h3>${esc(d.from)} → ${esc(d.to)}</h3><p>${esc(d.parcel)}</p><strong class="earning">${money(d.fee)}</strong>`;
+        function workerGains(state, id) {
+          const completed = state.deliveries.filter(
+            (d) => d.workerId === id && d.status === "livree",
+          );
+          return {
+            completed,
+            total: completed.reduce((n, d) => n + d.fee, 0),
+            settled: completed.filter((d) => d.settledAt).reduce((n, d) => n + d.fee, 0),
+            payable: completed
+              .filter((d) => d.payment && !d.settledAt)
+              .reduce((n, d) => n + d.fee, 0),
+          };
+        }
+        function renderJobs(state) {
+          const member = state.workers.find(
+            (w) => w.phone === state.profile.phone && state.profile.phone,
+          );
+          return `${heading("Livraison & emploi", "Se former à un métier", "Rejoignez la coopérative pour apprendre un métier et accéder à des missions.")}${jobRoles()}
+    <div class="content-split">${
+      member
+        ? panel(
+            "Votre inscription",
+            `<div class="job-offer"><h3>${esc(member.name)}</h3><p>${esc(member.profession)}</p>${badge(member.trained ? "Formation validée" : "Formation à valider", member.trained ? "green" : "orange")}${member.trained ? link("emploi/charretier", "Accéder à mes courses") : link("emploi/cooperative", "Ouvrir l’espace coopérative", "quiet")}</div>`,
+          )
+        : panel(
+            "Inscription",
+            `<form data-form="register-worker" class="form-stack"><div class="field-row">${field("Votre nom", "name", state.profile.name, "text", 'required autocomplete="name"')}${field("Téléphone", "phone", state.profile.phone, "tel", 'required autocomplete="tel"')}</div>${select("Métier souhaité", "profession", PROFESSIONS, PROFESSIONS[0])}${select(
+              "Votre activité actuelle",
+              "fromCart",
+              [
+                ["true", "Transport avec une charrette"],
+                ["false", "Autre activité"],
+              ],
+              "true",
+            )}<button type="submit" class="button button-primary">M’inscrire ${icon("arrow")}</button></form>`,
+          )
+    }
+    ${panel("Métiers proposés", `<ul class="career-list">${PROFESSIONS.map((name) => `<li>${name}</li>`).join("")}</ul><p class="muted small">La coopérative valide votre formation avant votre première mission.</p>`)}</div>
+    ${sampleNote("L’inscription est enregistrée sur cet appareil.")}`;
+        }
+        function renderWorker(state, ui) {
+          const worker =
+            state.workers.find((w) => w.id === ui.workerId) || state.workers[0];
+          const gains = workerGains(state, worker.id);
+          const assigned = state.deliveries.filter(
+            (d) =>
+              d.workerId === worker.id && ["attribuee", "en_cours"].includes(d.status),
+          );
+          const available = state.deliveries.filter((d) => d.status === "a_attribuer");
+          return `${heading("Livraison & emploi", "Mes courses")}${jobRoles()}
+    <section class="panel selection-panel">${select(
+      "Livreur",
+      "worker",
+      state.workers.map((w) => [w.id, `${w.name} · ${w.profession}`]),
+      worker.id,
+    )}</section>
+    <div class="stats-grid section-gap">${stat(money(gains.total), "Gains cumulés", "", "briefcase")}${stat(gains.completed.length, "Courses terminées", "", "check")}${stat(worker.trained ? (workerAvailable(state, worker) ? "Disponible" : "En course") : "En formation", "Mon statut", "", "users")}</div>
+    ${!worker.trained ? '<div class="info-box section-gap">Votre formation doit être validée par la coopérative avant d’accepter une course.</div>' : ""}
+    ${assigned.length ? panel("Ma course en cours", assigned.map((d) => `<div class="job-offer">${deliveryStatus(d)}${course(d)}${d.status === "attribuee" ? button("Démarrer la livraison", "start-delivery", `data-id="${esc(d.id)}"`, "primary", "arrow") : button("Confirmer la livraison", "finish-delivery", `data-id="${esc(d.id)}"`, "primary", "check")}</div>`).join("")) : panel("Courses disponibles", available.length ? available.map((d) => `<div class="list-row"><div><strong>${esc(d.from)} → ${esc(d.to)}</strong><p class="muted">${esc(d.parcel)} · ${money(d.fee)}</p></div>${workerAvailable(state, worker) ? button("Accepter cette course", "accept-course", `data-id="${esc(d.id)}"`, "quiet") : badge("Formation requise", "neutral")}</div>`).join("") : '<p class="muted">Aucune course en attente pour le moment.</p>')}
+    ${disclosure("worker-earnings", "Mes gains et versements", gains.completed.length ? gains.completed.map((d) => `<div class="list-row"><strong>${esc(d.from)} → ${esc(d.to)}</strong><span>${money(d.fee)} · ${d.settledAt ? "Versé" : d.payment ? "À verser" : "Paiement en attente"}</span></div>`).join("") + `<div class="total-line"><span>Total versé</span><strong>${money(gains.settled)}</strong></div>` : '<p class="muted">Aucune livraison terminée.</p>', "section-gap")}${sampleNote("Aucun versement réel.")}`;
+        }
+        function renderDelivery(state, ui) {
+          const own = state.deliveries.filter((d) => d.customer);
+          const selected = own.find((d) => d.id === ui.deliveryId) || own[0];
+          const worker = state.workers.find((w) => w.id === selected?.workerId);
+          const stages = ["a_attribuer", "attribuee", "en_cours", "livree"];
+          return `${heading("Livraison & emploi", "Envoyer un colis", "La coopérative attribue votre demande à un livreur.")}${jobRoles()}
+    <div class="content-split">${panel("Détails de la livraison", `<form data-form="delivery" class="form-stack"><div class="field-row">${field("Adresse de retrait", "from", "Anosy", "text", 'required maxlength="100"')}${field("Adresse de livraison", "to", "Analakely", "text", 'required maxlength="100"')}</div>${field("Description du colis", "parcel", "", "text", 'required maxlength="80" placeholder="Documents, petit colis…"')}${field("Budget proposé (Ar)", "fee", "5000", "number", 'min="0" max="200000" required')}<button type="submit" class="button button-primary">Demander une livraison ${icon("arrow")}</button></form>`)}
+    ${
+      selected
+        ? panel(
+            "Suivre ma livraison",
+            `${select(
+              "Ma demande",
+              "delivery-selection",
+              own.map((d) => [d.id, `${d.from} → ${d.to} · ${statusNames[d.status]}`]),
+              selected.id,
+            )}<div class="job-offer section-gap">${deliveryStatus(selected)}${course(selected)}</div><ol class="mini-timeline">${stages.map((stage, index) => `<li class="${stages.indexOf(selected.status) >= index ? "done" : ""}" ${stage === selected.status ? 'aria-current="step"' : ""}>${["Demande reçue", worker ? `Livreur : ${esc(worker.name)}` : "Attribution à un livreur", "Colis pris en charge", "Colis livré"][index]}</li>`).join("")}</ol>${selected.payment ? `<div class="success-box">${icon("check")}Paiement simulé · ${esc(selected.payment.method)} · ${money(selected.fee)}</div>` : selected.status === "livree" ? `<form data-form="delivery-payment" class="form-stack"><input type="hidden" name="id" value="${esc(selected.id)}"/>${select("Moyen de paiement", "method", ["MVola", "Orange Money", "Airtel Money"], "MVola")}<button type="submit" class="button button-primary">Simuler le paiement</button></form>` : ""}`,
+          )
+        : panel(
+            "Suivre ma livraison",
+            '<p class="muted">Aucune demande pour le moment.</p>',
+          )
+    }</div>${sampleNote("Aucune course ni aucun paiement réel.")}`;
+        }
+        function renderCooperative(state) {
+          const available = state.workers.filter((w) => workerAvailable(state, w));
+          const pending = state.deliveries.filter((d) => d.status === "a_attribuer");
+          const gains = state.workers.map((w) => ({
+            worker: w,
+            ...workerGains(state, w.id),
+          }));
+          return `${heading("Livraison & emploi", "Gérer la coopérative")}${jobRoles()}
+    <div class="stats-grid">${stat(state.workers.length, "Membres", `${state.workers.filter((w) => !w.trained).length} en formation`, "users")}${stat(pending.length, "Courses à attribuer", `${available.length} livreur(s) disponible(s)`, "box")}${stat(money(gains.reduce((n, g) => n + g.payable, 0)), "Montant à verser", "", "briefcase")}</div>
+    ${panel(
+      "Répartition des courses",
+      `<div class="table-scroll"><table><thead><tr><th>Trajet</th><th>Colis / budget</th><th>Statut</th><th>Membre / action</th></tr></thead><tbody>${state.deliveries
+        .map(
+          (d) =>
+            `<tr><td>${esc(d.from)} → ${esc(d.to)}</td><td>${esc(d.parcel)}<small class="block-text">${money(d.fee)}</small></td><td>${deliveryStatus(d)}</td><td>${
+              d.status === "a_attribuer"
+                ? available.length
+                  ? `<form data-form="assign" class="inline-form"><input type="hidden" name="id" value="${esc(d.id)}"/>${select(
+                      "Membre disponible",
+                      "workerId",
+                      available.map((w) => [w.id, w.name]),
+                      available[0].id,
+                    )}<button type="submit" class="button button-quiet">Affecter</button></form>`
+                  : '<span class="muted">Aucun membre disponible</span>'
+                : esc(state.workers.find((w) => w.id === d.workerId)?.name || "—")
+            }</td></tr>`,
+        )
+        .join("")}</tbody></table></div>`,
+    )}
+    <div class="secondary-tools section-gap">${disclosure("training", "Membres et formations", state.workers.map((w) => `<div class="list-row"><div><strong>${esc(w.name)}</strong><p class="muted">${esc(w.profession)}</p></div>${w.trained ? badge(workerAvailable(state, w) ? "Disponible" : "En course", workerAvailable(state, w) ? "green" : "blue") : button("Valider la formation", "train-worker", `data-id="${esc(w.id)}"`, "quiet")}</div>`).join(""))}
+    ${disclosure("settlements", "Versements aux membres", gains.map((g) => `<div class="list-row"><div><strong>${esc(g.worker.name)}</strong><p class="muted">${money(g.total)} gagnés · ${money(g.settled)} versés</p></div>${g.payable > 0 ? button(`Simuler le versement · ${money(g.payable)}`, "settle-worker", `data-id="${esc(g.worker.id)}"`, "quiet") : badge("Rien à verser", "neutral")}</div>`).join(""))}</div>${sampleNote("Aucun transfert d’argent réel.")}`;
+        }
+
+        return { renderJobs, renderWorker, renderDelivery, renderCooperative };
+      })();
+      // Supervision
+      modules.supervision = (() => {
+        const {
+          MODULES,
+          badge,
+          button,
+          disclosure,
+          esc,
+          heading,
+          icon,
+          panel,
+          roles,
+          route,
+          sampleNote,
+          stat,
+          url,
+        } = modules.ui;
+
+        function architecture() {
+          const services = MODULES.filter((module) => module.id !== "supervision");
+          return `<div class="architecture panel">
+    <div class="architecture-core">
+      <span class="feature-icon teal">${icon("database")}</span>
+      <h2>Un système commun</h2>
+      <p>Base de données, API et comptes utilisateurs.</p>
+      ${badge("À développer", "neutral")}
+    </div>
+    <div class="architecture-modules">${services.map((module) => `<a href="${url(module.id)}">${icon(module.icon)}<strong>${module.name}</strong>${icon("arrow")}</a>`).join("")}</div>
+  </div>`;
+        }
+
+        function objectives() {
+          const times = [
+            ["Anosy → Analakely", 45, 28],
+            ["Ampefiloha → Centre", 55, 35],
+            ["Behoririka → Centre", 50, 32],
+          ];
+          return `<p class="muted small">Exemples : ces temps de trajet ne sont pas mesurés.</p>
+    <div class="chart-legend"><span><i></i>Exemple de départ</span><span><i></i>Objectif</span></div>
+    <div class="comparison-chart" role="img" aria-label="${times.map(([label, before, after]) => `${label} : de ${before} à ${after} minutes`).join(" ; ")}">
+      ${times.map(([label, before, after]) => `<div class="bar-group"><span>${label}</span><div class="bar-pair"><div style="width:${(before / 60) * 100}%" class="bar-before"><b>${before} min</b></div><div style="width:${(after / 60) * 100}%" class="bar-after"><b>${after} min</b></div></div></div>`).join("")}
+    </div>`;
+        }
+
+        function dashboard(state) {
+          const reservations = state.bookings.filter(
+            (booking) => booking.status === "confirmee",
+          );
+          const activity = state.journal
+            .slice(0, 8)
+            .map(
+              (entry) => `
+    <div class="list-row"><strong>${esc(entry.text)}</strong><time datetime="${esc(entry.at)}">${new Date(entry.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</time></div>`,
+            )
+            .join("");
+          return `<div class="stats-grid">
+    ${stat(`${state.signals.filter((signal) => signal.connected).length} / ${state.signals.length}`, "Feux connectés", "", "light")}
+    ${stat(state.buses.filter((bus) => bus.status === "en_ligne").length, "Bus en service", "", "bus")}
+    ${stat(
+      reservations.reduce((total, booking) => total + booking.seats, 0),
+      "Places réservées",
+      "Covoiturage",
+      "users",
+    )}
+    ${stat(state.workers.filter((worker) => worker.fromCart).length, "Membres en reconversion", `${state.workers.filter((worker) => worker.trained).length} membres formés`, "briefcase")}
+  </div>
+  ${panel("Activité récente", activity || '<p class="muted">Les actions simulées apparaîtront ici.</p>')}
+  ${disclosure("objectives", "Objectifs de temps de trajet", objectives(), "section-gap")}`;
+        }
+
+        function renderAdmin(state) {
+          const isArchitecture = route() === "supervision/architecture";
+          return `${heading("Supervision", isArchitecture ? "Architecture du projet" : "Suivre l’activité", "", isArchitecture ? "" : button("Exporter les données", "export", "", "quiet", "database"))}
+    ${roles([
+      ["supervision", "Vue d’ensemble", "chart"],
+      ["supervision/architecture", "Architecture", "database"],
+    ])}
+    ${isArchitecture ? architecture() : dashboard(state)}
+    ${sampleNote("Les données restent sur cet appareil.")}`;
+        }
+
+        return { renderAdmin };
+      })();
+      // Schémas interactifs hors ligne
+      modules.maps = (() => {
+        function createMobilityMap(container, options) {
+          const { state, kind, lineId, stopId, selectedSignal } = options;
+          const traffic = kind === "traffic";
+          const line = modules.store.ROUTES.find((item) => item.id === lineId);
+          const points = traffic
+            ? state.signals.map((item) => ({
+                id: item.id,
+                name: item.name,
+                position: item.position,
+              }))
+            : line.stops.map((id) => ({
+                id,
+                ...modules.store.STOP_LOCATIONS[id],
+                position: modules.store.STOP_LOCATIONS[id],
+              }));
+          const lats = points.map((p) => p.position.lat),
+            lngs = points.map((p) => p.position.lng);
+          const project = (p) => [
+            15 +
+              ((p.position.lng - Math.min(...lngs)) /
+                (Math.max(...lngs) - Math.min(...lngs) || 1)) *
+                70,
+            15 +
+              ((Math.max(...lats) - p.position.lat) /
+                (Math.max(...lats) - Math.min(...lats) || 1)) *
+                65,
+          ];
+          const coords = points.map(project);
+          container.classList.add("offline-map");
+          container.innerHTML =
+            `<svg class="offline-map-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${coords.map((p) => p.join(",")).join(" ")}" /></svg>` +
+            points
+              .map((p, i) => {
+                const [x, y] = coords[i];
+                const selected = p.id === (traffic ? selectedSignal : stopId);
+                return `<button type="button" class="offline-map-point" style="left:${x}%;top:${y}%" data-action="${traffic ? "signal" : "stop"}" data-id="${p.id}" aria-pressed="${selected}">${modules.ui.esc(p.name)}</button>`;
+              })
+              .join("") +
+            '<span class="offline-map-caption">Schéma des quartiers · démonstration</span>';
+          const status = document.querySelector("#map-status");
+          if (status)
+            status.textContent =
+              "Schéma interactif hors ligne. Sélectionnez un quartier pour afficher ses informations.";
+          return {
+            dispose() {},
+            setTheme() {},
+            recenter() {
+              container.scrollIntoView({ block: "nearest" });
+            },
+          };
+        }
+
+        return { createMobilityMap };
+      })();
+      // Introduction
+      modules.intro = (() => {
+        function startIntro() {}
+
+        return { startIntro };
+      })();
+      // Navigation et événements
+      modules.main = (() => {
+        const { BASE, MODULES, icon, url, link, route, heading } = modules.ui;
+        const { renderHome } = modules.home;
+        const { startIntro } = modules.intro;
+        const { getState, ui, dispatch } = modules.data;
+        const { ROUTES, localDate, exportContract } = modules.store;
+        const { renderTraffic } = modules.traffic;
+        const { renderBus, renderBusManager, renderStopScreen } = modules.transport;
+        const { renderRides, renderDriver } = modules.rides;
+        const { renderAdmin } = modules.supervision;
+        const { renderJobs, renderWorker, renderDelivery, renderCooperative } =
+          modules.jobs;
+
+        const PAGES = {
+          "": renderHome,
+          trafic: renderTraffic,
+          bus: renderBus,
+          "bus/gestion": renderBusManager,
+          "bus/arret": renderStopScreen,
+          covoiturage: renderRides,
+          "covoiturage/conducteur": renderDriver,
+          emploi: renderJobs,
+          "emploi/charretier": renderWorker,
+          "emploi/livraisons": renderDelivery,
+          "emploi/cooperative": renderCooperative,
+          supervision: renderAdmin,
+          "supervision/architecture": renderAdmin,
+        };
+        const view = document.querySelector("#view");
+        const navigation = document.querySelector("#main-nav");
+        const menuButton = document.querySelector("#menu-button");
+        const navigationItems = [{ id: "", name: "Accueil", icon: "home" }, ...MODULES];
+        let mobilityMap,
+          renderVersion = 0,
+          renderedPath,
+          toastTimer;
+        function setStep(value) {
+          ui.steps[route()] = Number(value);
+          render(true);
+        }
+        function render(focus = false) {
+          const version = ++renderVersion;
+          mobilityMap?.dispose();
+          mobilityMap = null;
+          const path = route(),
+            id = path.split("/")[0],
+            module = navigationItems.find((item) => item.id === id);
+          const sections = new Set(
+            path === renderedPath
+              ? Array.from(
+                  view.querySelectorAll("details[data-section][open]"),
+                  (details) => details.dataset.section,
+                )
+              : [],
+          );
+          renderedPath = path;
+          document.body.dataset.page = id || "accueil";
+          navigation.innerHTML = navigationItems
+            .map(
+              (item) =>
+                `<a class="nav-link" href="${url(item.id)}" ${id === item.id ? `aria-current="${path === id ? "page" : "location"}"` : ""}>${icon(item.icon)}${item.name}</a>`,
+            )
+            .join("");
+          document.title = `Andeha — ${module?.name || "Page introuvable"}`;
+          view.innerHTML = Object.hasOwn(PAGES, path)
+            ? PAGES[path](getState(), ui)
+            : `${heading("", "Page introuvable", "Cet espace n’existe pas.")}${link("", "Retour à l’accueil")}`;
+          for (const details of view.querySelectorAll("details[data-section]"))
+            details.open = sections.has(details.dataset.section);
+          for (const form of view.querySelectorAll("form")) {
+            if (!form.querySelector(".form-error"))
+              form.insertAdjacentHTML(
+                "beforeend",
+                '<p class="form-error" tabindex="-1" role="alert" hidden></p>',
+              );
+          }
+          updateTheme();
+          const container = document.querySelector("#mobility-map");
+          if (container)
+            Promise.resolve(modules.maps)
+              .then(({ createMobilityMap }) => {
+                if (version !== renderVersion) return;
+                mobilityMap = createMobilityMap(container, {
+                  kind: id === "trafic" ? "traffic" : "bus",
+                  state: getState(),
+                  lineId: ui.line,
+                  stopId: ui.stop,
+                  selectedSignal: ui.selectedSignal,
+                  theme: document.documentElement.dataset.theme,
+                  onSelectSignal: (signal) => {
+                    ui.selectedSignal = signal;
+                    render();
+                  },
+                  onSelectStop: (stop) => {
+                    ui.stop = stop;
+                    render();
+                  },
+                  onSelectBus: (bus) => toast(`Bus ${bus} · Ligne ${ui.line}`),
+                });
+              })
+              .catch(() => {
+                if (version !== renderVersion) return;
+                container.innerHTML =
+                  '<p class="map-fallback">Carte indisponible. Les carrefours et les arrêts restent accessibles dans les listes.</p>';
+                document.querySelector("#map-status").textContent =
+                  "Le fond cartographique est indisponible.";
+              });
+          if (focus) {
+            document.querySelector("#page-title")?.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
+        }
+        function updateTheme() {
+          const dark = document.documentElement.dataset.theme === "dark";
+          const toggle = document.querySelector("#theme-toggle");
+          toggle.innerHTML = icon(dark ? "sun" : "moon");
+          toggle.setAttribute(
+            "aria-label",
+            `Activer le mode ${dark ? "clair" : "sombre"}`,
+          );
+          document.querySelector('meta[name="theme-color"]').content = getComputedStyle(
+            document.documentElement,
+          )
+            .getPropertyValue("--bg")
+            .trim();
+          mobilityMap?.setTheme(dark ? "dark" : "light");
+        }
+        function setNavigationOpen(open) {
+          navigation.classList.toggle("open", open);
+          menuButton.setAttribute("aria-expanded", String(open));
+          menuButton.setAttribute(
+            "aria-label",
+            open ? "Fermer la navigation" : "Ouvrir la navigation",
+          );
+        }
+        function navigate(destination) {
+          setNavigationOpen(false);
+          if (location.hash === destination) render(true);
+          else location.hash = destination;
+        }
+        function focusSection(hash, smooth = false) {
+          const target = document.getElementById(hash.slice(1));
+          if (!target) return false;
+          const motionAllowed = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({
+            behavior: smooth && motionAllowed ? "smooth" : "instant",
+          });
+          return true;
+        }
+        function toast(message) {
+          clearTimeout(toastTimer);
+          const node = document.querySelector("#toast");
+          node.textContent = message;
+          node.hidden = false;
+          toastTimer = setTimeout(() => {
+            node.hidden = true;
+          }, 5500);
+        }
+        function commit(type, payload) {
+          const result = dispatch(type, payload);
+          toast(
+            result.message +
+              (result.persisted
+                ? ""
+                : " Stockage indisponible : conservé pour cette session seulement."),
+          );
+          return result;
+        }
+        document.addEventListener("click", (event) => {
+          if (
+            navigation.classList.contains("open") &&
+            !event.target.closest(".site-header")
+          )
+            setNavigationOpen(false);
+          const anchor = event.target.closest("a[href]");
+          if (
+            anchor &&
+            !event.metaKey &&
+            !event.ctrlKey &&
+            !event.shiftKey &&
+            !event.altKey &&
+            event.button === 0 &&
+            !anchor.hasAttribute("download") &&
+            anchor.target !== "_blank"
+          ) {
+            const destination = anchor.getAttribute("href");
+            if (destination.startsWith("#/")) {
+              event.preventDefault();
+              navigate(destination);
+              return;
+            }
+          }
+
+          const target = event.target.closest("[data-action]");
+          if (!target || target.disabled) return;
+          const { action, id } = target.dataset;
+          try {
+            switch (action) {
+              case "intro":
+                startIntro(() => target.focus({ preventScroll: true }));
+                return;
+              case "theme": {
+                const theme =
+                  document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+                document.documentElement.dataset.theme = theme;
+                try {
+                  localStorage.setItem("andeha-theme", theme);
+                } catch {
+                  /* The theme still works in memory. */
+                }
+                updateTheme();
+                return;
+              }
+              case "step":
+                if (Number(target.dataset.step) <= (ui.steps[route()] ?? 0))
+                  setStep(target.dataset.step);
+                return;
+              case "signal":
+                ui.selectedSignal = id;
+                break;
+              case "stop":
+                ui.stop = id;
+                break;
+              case "recenter":
+                mobilityMap?.recenter();
+                return;
+              case "choose-trip":
+                ui.selectedTrip = id;
+                setStep(2);
+                return;
+              case "cancel-booking":
+                commit("cancelBooking", { id });
+                break;
+              case "cancel-trip":
+                commit("cancelTrip", { id });
+                break;
+              case "resolve-incident":
+                commit("resolveIncident", { id });
+                break;
+              case "board":
+                commit("boardBus", { busId: id, stopId: ui.stop });
+                break;
+              case "accept-course":
+                commit("assignDelivery", { id, workerId: ui.workerId });
+                break;
+              case "start-delivery":
+                commit("startDelivery", { id });
+                break;
+              case "finish-delivery":
+                commit("finishDelivery", { id });
+                break;
+              case "train-worker":
+                commit("trainWorker", { id });
+                break;
+              case "settle-worker":
+                commit("settleWorker", { id });
+                break;
+              case "export": {
+                const blob = new Blob(
+                  [JSON.stringify(exportContract(getState()), null, 2)],
+                  { type: "application/json" },
+                );
+                const downloadUrl = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = downloadUrl;
+                a.download = `andeha-${localDate()}.json`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+                return;
+              }
+              default:
+                return;
+            }
+            render();
+          } catch (error) {
+            toast(error.message);
+          }
+        });
+        document.addEventListener("change", (event) => {
+          const target = event.target;
+          if (target.name === "line") {
+            ui.line = target.value;
+            const line = ROUTES.find((r) => r.id === ui.line);
+            if (!line.stops.includes(ui.stop)) ui.stop = line.stops[0];
+            render();
+            document.querySelector('[name="line"]')?.focus({ preventScroll: true });
+          } else if (target.name === "stop" || target.name === "board-stop") {
+            ui.stop = target.value;
+            render();
+            document
+              .querySelector(`[name="${target.name}"]`)
+              ?.focus({ preventScroll: true });
+          } else if (target.name === "worker") {
+            ui.workerId = target.value;
+            render();
+            document.querySelector('[name="worker"]')?.focus({ preventScroll: true });
+          } else if (target.name === "delivery-selection") {
+            ui.deliveryId = target.value;
+            render();
+            document
+              .querySelector('[name="delivery-selection"]')
+              ?.focus({ preventScroll: true });
+          } else if (target.name === "mode" && target.form?.dataset.form === "plan")
+            target.form.querySelector("[data-manual-fields]").hidden =
+              target.value === "auto";
+          else if (target.name === "type" && target.form?.dataset.form === "incident")
+            target.form.querySelector("[data-incident-destination]").hidden =
+              target.value === "blocage";
+        });
+        document.addEventListener("submit", (event) => {
+          const form = event.target;
+          if (!form.dataset.form) return;
+          event.preventDefault();
+          const data = Object.fromEntries(new FormData(form));
+          try {
+            switch (form.dataset.form) {
+              case "plan":
+                commit("plan", data);
+                break;
+              case "coordinate":
+                commit("coordinate", { ...data, enabled: data.enabled === "true" });
+                break;
+              case "incident":
+                commit("incident", {
+                  ...data,
+                  to: data.type === "blocage" ? data.from : data.to,
+                });
+                break;
+              case "stop-count":
+                commit("stopCount", {
+                  id: ui.stop,
+                  lineId: ui.line,
+                  waiting: data.waiting,
+                });
+                break;
+              case "dispatch":
+                commit("dispatchBus", { busId: data.busId, stopId: ui.stop });
+                break;
+              case "home-search":
+                if (data.from === data.to)
+                  throw new Error("Choisissez deux quartiers différents.");
+                ui.trip = data;
+                ui.selectedTrip = null;
+                ui.steps.covoiturage = 1;
+                navigate(url("covoiturage"));
+                return;
+              case "search":
+                if (data.from === data.to)
+                  throw new Error("Choisissez deux quartiers différents.");
+                ui.trip = data;
+                ui.selectedTrip = null;
+                setStep(1);
+                return;
+              case "booking":
+                commit("bookTrip", {
+                  ...data,
+                  seats: ui.trip.seats,
+                });
+                ui.payment = data.payment;
+                setStep(3);
+                return;
+              case "publish":
+                commit("publishTrip", data);
+                break;
+              case "register-worker":
+                commit("registerWorker", {
+                  ...data,
+                  fromCart: data.fromCart === "true",
+                });
+                commit("profile", data);
+                ui.workerId = getState().workers.at(-1).id;
+                break;
+              case "delivery":
+                commit("createDelivery", data);
+                ui.deliveryId = getState().deliveries[0].id;
+                break;
+              case "assign":
+                commit("assignDelivery", data);
+                break;
+              case "delivery-payment":
+                commit("payDelivery", data);
+                break;
+              default:
+                return;
+            }
+            render();
+          } catch (error) {
+            const node = form.querySelector(".form-error");
+            node.hidden = false;
+            node.textContent = error.message;
+            node.focus();
+          }
+        });
+        menuButton.addEventListener("click", () => {
+          const open = !navigation.classList.contains("open");
+          setNavigationOpen(open);
+          if (open) navigation.querySelector("a")?.focus({ preventScroll: true });
+        });
+        document.querySelector(".site-header").addEventListener("focusout", (event) => {
+          if (
+            navigation.classList.contains("open") &&
+            !event.currentTarget.contains(event.relatedTarget)
+          )
+            setNavigationOpen(false);
+        });
+        matchMedia("(max-width: 920px)").addEventListener("change", () =>
+          setNavigationOpen(false),
+        );
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && navigation.classList.contains("open")) {
+            setNavigationOpen(false);
+            menuButton.focus();
+          }
+        });
+        window.addEventListener("hashchange", () => {
+          setNavigationOpen(false);
+          render(true);
+        });
+        document.querySelector(".site-footer").innerHTML =
+          `<span>Andeha · Antananarivo</span><span>Démonstration · Données simulées · Fonctionne hors ligne</span>`;
+        render();
+
+        return {};
+      })();
+    </script>
+  </body>
+</html>

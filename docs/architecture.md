@@ -127,9 +127,9 @@ Ces éléments sont un travail à réaliser ; l’ossature et les JSP sous `WEB-
 
 ## Maven, Eclipse et Tomcat
 
-Le `pom.xml` fixe le packaging WAR, les versions des bibliothèques et le niveau Java 26. Chaque poste utilise JDK 26 pour Maven et Tomcat 11. Les API fournies par Tomcat, notamment Servlet, sont des dépendances Maven `provided`. Le code web utilise `jakarta.*` ; `javax.sql.DataSource` reste une API Java SE du JDK.
+Le `pom.xml` fixe le packaging WAR, les versions des bibliothèques et le niveau Java 17. Chaque poste utilise JDK 17 pour Maven et Tomcat 11. Les API fournies par Tomcat, notamment Servlet, sont des dépendances Maven `provided`. Le code web utilise `jakarta.*` ; `javax.sql.DataSource` reste une API Java SE du JDK.
 
-Importer le dossier par **File → Import → Maven → Existing Maven Projects**. Pour le projet Eclipse existant, utiliser **Configure → Convert to Maven Project** si nécessaire, puis **Maven → Update Project**. Configurer localement le JDK 26 et un serveur Tomcat 11 ; un nom de serveur propre à un poste ne doit pas devenir une exigence du dépôt. La même application doit pouvoir être construite hors Eclipse avec Maven.
+Importer le dossier par **File → Import → Maven → Existing Maven Projects**. Pour le projet Eclipse existant, utiliser **Configure → Convert to Maven Project** si nécessaire, puis **Maven → Update Project**. Configurer localement le JDK 17 et un serveur Tomcat 11 ; un nom de serveur propre à un poste ne doit pas devenir une exigence du dépôt. La même application doit pouvoir être construite hors Eclipse avec Maven.
 
 ## Critère d’intégration
 

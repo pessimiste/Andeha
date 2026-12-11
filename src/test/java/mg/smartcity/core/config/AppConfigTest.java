@@ -31,7 +31,7 @@ class AppConfigTest {
         assertFalse(config.database().enabled());
         assertFalse(config.flyway().outOfOrder());
         assertTrue(config.flyway().cleanDisabled());
-        assertEquals("classpath:db/migration", config.flyway().locations().getFirst());
+        assertEquals("classpath:db/migration", config.flyway().locations().get(0));
     }
 
     @Test
