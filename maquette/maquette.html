@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f0f4f6" />
     <meta
       name="description"
-      content="Andeha : maquette des cinq espaces de mobilité pour Antananarivo. Feux intelligents, bus, covoiturage, emploi et supervision."
+      content="Andeha : maquette des six espaces de Smart City Antananarivo : feux intelligents, bus, covoiturage, reconversion, simulateur et dashboard."
     />
     <title>Andeha — Accueil</title>
     <link
@@ -712,6 +712,17 @@
         padding-block: 24px 12px;
         border-top: 1px solid var(--line);
       }
+      .professional-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .professional-grid .service-icon { background: var(--soft); color: var(--text); }
+      .professional-grid .eyebrow { display: block; margin-bottom: 8px; font-size: .7rem; }
+      .home-description { max-width: 55ch; }
+      #view > .panel + .panel { margin-top: 20px; }
+      @media (max-width: 920px) { .professional-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 760px) { .professional-grid { grid-template-columns: 1fr; } }
       .operator-links {
         display: flex;
         flex-wrap: wrap;
@@ -1817,6 +1828,20 @@
         font-size: 0.75rem;
         color: var(--muted);
       }
+
+      .simulation-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+      .simulation-scene { height: 290px; position: relative; overflow: hidden; background: var(--green-bg); border: 1px solid var(--line); border-radius: 12px; isolation: isolate; }
+      .simulation-road { position: absolute; background: var(--feature-surface); border: 2px dashed var(--feature-muted); }
+      .simulation-road.horizontal { width: 140%; height: 65px; left: -20%; top: 40%; transform: rotate(-18deg); }
+      .simulation-road.vertical { height: 150%; width: 65px; top: -25%; left: 45%; transform: rotate(-18deg); }
+      .simulation-vehicle { position: absolute; width: 30px; height: 17px; border-radius: 4px; background: var(--action); top: 50%; left: 10%; animation: vehicle-cross 6s linear infinite; animation-play-state: paused; }
+      .simulation-vehicle.second { background: var(--blue); animation-delay: -3s; }
+      .running .simulation-vehicle { animation-play-state: running; }
+      .ready .simulation-vehicle { animation: none; }
+      .ready .simulation-vehicle.second { left: 70%; top: 30%; }
+      .simulation-cart { position: absolute; left: 49%; top: 72%; color: var(--text); background: var(--panel); padding: 4px 8px; border: 2px solid var(--orange); border-radius: 4px; font-size: .75rem; }
+      @keyframes vehicle-cross { from { left: -8%; top: 70%; } to { left: 108%; top: 12%; } }
+      @media (prefers-reduced-motion: reduce) { .simulation-vehicle { animation: none; } }
     </style>
   </head>
   <body>
@@ -1866,8 +1891,8 @@
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
     <noscript>
       <p class="noscript">
-        Cette maquette utilise JavaScript pour naviguer entre ses écrans. Les cinq espaces
-        : trafic, bus, covoiturage, emploi et supervision.
+        Cette maquette utilise JavaScript pour naviguer entre ses écrans. Les six espaces
+        : trafic, bus, covoiturage, reconversion, simulateur et dashboard.
       </p>
     </noscript>
     <script>
@@ -2009,7 +2034,7 @@
           "Préparation de commandes",
         ];
         function localDate(date = new Date()) {
-          return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+          return new Intl.DateTimeFormat("en-CA", { timeZone: "Indian/Antananarivo", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
         }
         function createDemoState(now = new Date()) {
           const tomorrow = new Date(now);
@@ -2532,7 +2557,7 @@
                 p.from === p.to
               )
                 throw new Error("Choisissez deux quartiers différents.");
-              const departure = new Date(`${p.date}T${p.time}`);
+              const departure = new Date(`${p.date}T${p.time}:00+03:00`);
               if (!Number.isFinite(departure.getTime()) || departure <= now)
                 throw new Error("Choisissez un départ dans le futur.");
               const seats = number(p.seats, 1, 6, "Le nombre de places"),
@@ -2561,7 +2586,7 @@
               if (trip.owner) throw new Error("Vous êtes le conducteur de ce trajet.");
               if (
                 trip.status !== "ouvert" ||
-                new Date(`${trip.date}T${trip.time}`) <= now
+                new Date(`${trip.date}T${trip.time}:00+03:00`) <= now
               )
                 throw new Error("Ce trajet n’est plus réservable.");
               if (
@@ -2895,9 +2920,10 @@
         const MODULES = [
           { id: "bus", icon: "bus", name: "Bus" },
           { id: "covoiturage", icon: "car", name: "Covoiturage" },
-          { id: "emploi", icon: "box", name: "Livraison & emploi" },
+          { id: "emploi", icon: "briefcase", name: "Reconversion" },
+          { id: "simulateur", icon: "play", name: "Simulateur" },
           { id: "trafic", icon: "light", name: "Trafic" },
-          { id: "supervision", icon: "chart", name: "Supervision" },
+          { id: "supervision", icon: "chart", name: "Dashboard" },
         ];
         function route() {
           return location.hash.startsWith("#/")
@@ -2917,13 +2943,13 @@
             ["bus/gestion", "Gestion", "bus"],
             ["bus/arret", "Écran d’arrêt", "clock"],
           ]);
-        const jobRoles = () =>
-          roles([
-            ["emploi/livraisons", "Envoyer un colis", "box"],
-            ["emploi", "Se former", "briefcase"],
-            ["emploi/charretier", "Mes courses", "car"],
-            ["emploi/cooperative", "Coopérative", "users"],
-          ]);
+        const jobRoles = () => roles([
+          ["emploi", "Mon parcours", "users"],
+          ["emploi/formations", "Formations & offres", "briefcase"],
+          ["emploi/financement", "Financement", "chart"],
+          ["emploi/suivi", "Suivi conseiller", "shield"],
+          ["emploi/employeur", "Employeur", "briefcase"],
+        ]);
         const rideRoles = () =>
           roles([
             ["covoiturage", "Chercher", "search"],
@@ -3041,18 +3067,19 @@
             "Partagez la route et les frais.",
           ],
           [
-            "emploi/livraisons",
-            "box",
-            "Envoyer un colis",
-            "Une livraison entre vos quartiers.",
+            "emploi",
+            "briefcase",
+            "Préparer ma reconversion",
+            "Un bilan, une formation, un nouveau métier.",
           ],
         ];
         const professional = [
-          ["trafic", "light", "Trafic"],
-          ["bus/gestion", "bus", "Gestion des bus"],
-          ["emploi/cooperative", "box", "Coopérative"],
-          ["supervision", "chart", "Supervision"],
-          ["emploi", "briefcase", "Formation & emploi"],
+          ["trafic", "light", "Feux intelligents", "Carrefours, phases, urgences et alertes.", "Opérateur trafic"],
+          ["bus/gestion", "bus", "Gestion des bus", "Positions, affluence et renforts par ligne.", "Gestionnaire bus"],
+          ["simulateur", "play", "Simulateur de circulation", "Quatre scénarios à paramètres identiques.", "Analyste"],
+          ["supervision", "chart", "Dashboard global", "Indicateurs agrégés des différents services.", "Administrateur"],
+          ["emploi/suivi", "briefcase", "Suivi de reconversion", "Bilans, orientation et suivi des demandes.", "Conseiller emploi"],
+          ["emploi/employeur", "users", "Recruter", "Publier une offre et consulter les candidatures.", "Employeur"],
         ];
 
         function renderHome(state, ui) {
@@ -3064,8 +3091,8 @@
               : `Dans ${arrival.eta} min`;
           return `<section class="home-hero" aria-labelledby="page-title">
     <p class="home-location">${icon("location")} Antananarivo</p>
-    <h1 id="page-title" tabindex="-1">On va où<br />aujourd’hui ?</h1>
-    <p class="home-description">Un trajet à partager. Un bus à prendre. C’est parti.</p>
+    <h1 id="page-title" tabindex="-1">Une ville qui bouge.<br />Un parcours pour chacun.</h1>
+    <p class="home-description">Bus, covoiturage et reconversion : les services d’Antananarivo réunis au même endroit.</p>
     <div class="home-booking">
       <div class="booking-heading"><span>${icon("car")} Covoiturage</span><a href="${url("covoiturage/conducteur")}">Je conduis ${icon("arrow")}</a></div>
       <form data-form="home-search" class="home-search">
@@ -3083,7 +3110,7 @@
     </div>
   </section>
   <section class="home-services" aria-labelledby="services-title">
-    <div class="home-section-heading"><h2 id="services-title">Et sinon ?</h2><span>Vos services au quotidien</span></div>
+    <div class="home-section-heading"><h2 id="services-title">Vos services au quotidien</h2><span>Pour les habitants</span></div>
     <div class="resident-services">${services
       .map(
         ([path, symbol, title, description]) => `
@@ -3098,8 +3125,8 @@
     </a>
   </section>
   <section class="operator-services" id="professionnels" aria-labelledby="operators-title">
-    <div class="home-section-heading"><h2 id="operators-title">Vous faites bouger la ville ?</h2><span>Espace professionnel</span></div>
-    <div class="operator-links">${professional.map(([path, symbol, title]) => `<a href="${url(path)}">${icon(symbol)}<span>${title}</span>${icon("arrow")}</a>`).join("")}</div>
+    <div class="home-section-heading"><h2 id="operators-title">Piloter et accompagner la ville</h2><span>Espaces professionnels · aperçu des profils</span></div>
+    <div class="professional-grid">${professional.map(([path, symbol, title, description, profile]) => `<a class="service-card" href="${url(path)}"><span class="service-icon">${icon(symbol)}</span><div><small class="eyebrow">${profile}</small><h3>${title}</h3><p>${description}</p></div>${icon("arrow")}</a>`).join("")}</div>
   </section>`;
         }
 
@@ -3327,7 +3354,7 @@
       state.stops.map((s) => [s.id, s.name]),
       stop.id,
     )}</section>
-    <section class="stop-board section-gap"><div class="board-heading"><div>${icon("location")}<h2>${stop.name}</h2></div><time>${new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</time></div><div class="board-columns"><span>Ligne</span><span>Direction</span><span>Prochain bus</span></div>
+    <section class="stop-board section-gap"><div class="board-heading"><div>${icon("location")}<h2>${stop.name}</h2></div><time>${new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Indian/Antananarivo" })}</time></div><div class="board-columns"><span>Ligne</span><span>Direction</span><span>Prochain bus</span></div>
     ${servedLines(stop.id)
       .map((line) => {
         const next = nextBuses(state, stop.id, line.id)[0];
@@ -3393,7 +3420,7 @@
               trip.to === search.to &&
               trip.date === search.date &&
               availableSeats(state, trip) >= Number(search.seats) &&
-              new Date(`${trip.date}T${trip.time}`) > now,
+              new Date(`${trip.date}T${trip.time}:00+03:00`) > now,
           );
           if (!results.length)
             return `<section class="panel empty-state">${icon("search")}<h2>Aucun trajet trouvé</h2><p>Essayez une autre date ou un autre quartier.</p>${modifySearch()}</section>`;
@@ -3490,163 +3517,6 @@
 
         return { renderRides, renderDriver };
       })();
-      // Livraisons, coopérative et emploi
-      modules.jobs = (() => {
-        const {
-          heading,
-          icon,
-          esc,
-          badge,
-          button,
-          disclosure,
-          field,
-          select,
-          panel,
-          stat,
-          jobRoles,
-          link,
-          sampleNote,
-        } = modules.ui;
-        const { PROFESSIONS, workerAvailable } = modules.store;
-
-        const money = (value) => `${Number(value).toLocaleString("fr-FR")} Ar`;
-        const statusNames = {
-          a_attribuer: "À attribuer",
-          attribuee: "Attribuée",
-          en_cours: "En cours",
-          livree: "Livrée",
-        };
-        const deliveryStatus = (d) =>
-          badge(
-            statusNames[d.status],
-            d.status === "livree"
-              ? "green"
-              : d.status === "a_attribuer"
-                ? "orange"
-                : "blue",
-          );
-        const course = (d) =>
-          `<h3>${esc(d.from)} → ${esc(d.to)}</h3><p>${esc(d.parcel)}</p><strong class="earning">${money(d.fee)}</strong>`;
-        function workerGains(state, id) {
-          const completed = state.deliveries.filter(
-            (d) => d.workerId === id && d.status === "livree",
-          );
-          return {
-            completed,
-            total: completed.reduce((n, d) => n + d.fee, 0),
-            settled: completed.filter((d) => d.settledAt).reduce((n, d) => n + d.fee, 0),
-            payable: completed
-              .filter((d) => d.payment && !d.settledAt)
-              .reduce((n, d) => n + d.fee, 0),
-          };
-        }
-        function renderJobs(state) {
-          const member = state.workers.find(
-            (w) => w.phone === state.profile.phone && state.profile.phone,
-          );
-          return `${heading("Livraison & emploi", "Se former à un métier", "Rejoignez la coopérative pour apprendre un métier et accéder à des missions.")}${jobRoles()}
-    <div class="content-split">${
-      member
-        ? panel(
-            "Votre inscription",
-            `<div class="job-offer"><h3>${esc(member.name)}</h3><p>${esc(member.profession)}</p>${badge(member.trained ? "Formation validée" : "Formation à valider", member.trained ? "green" : "orange")}${member.trained ? link("emploi/charretier", "Accéder à mes courses") : link("emploi/cooperative", "Ouvrir l’espace coopérative", "quiet")}</div>`,
-          )
-        : panel(
-            "Inscription",
-            `<form data-form="register-worker" class="form-stack"><div class="field-row">${field("Votre nom", "name", state.profile.name, "text", 'required autocomplete="name"')}${field("Téléphone", "phone", state.profile.phone, "tel", 'required autocomplete="tel"')}</div>${select("Métier souhaité", "profession", PROFESSIONS, PROFESSIONS[0])}${select(
-              "Votre activité actuelle",
-              "fromCart",
-              [
-                ["true", "Transport avec une charrette"],
-                ["false", "Autre activité"],
-              ],
-              "true",
-            )}<button type="submit" class="button button-primary">M’inscrire ${icon("arrow")}</button></form>`,
-          )
-    }
-    ${panel("Métiers proposés", `<ul class="career-list">${PROFESSIONS.map((name) => `<li>${name}</li>`).join("")}</ul><p class="muted small">La coopérative valide votre formation avant votre première mission.</p>`)}</div>
-    ${sampleNote("L’inscription est enregistrée sur cet appareil.")}`;
-        }
-        function renderWorker(state, ui) {
-          const worker =
-            state.workers.find((w) => w.id === ui.workerId) || state.workers[0];
-          const gains = workerGains(state, worker.id);
-          const assigned = state.deliveries.filter(
-            (d) =>
-              d.workerId === worker.id && ["attribuee", "en_cours"].includes(d.status),
-          );
-          const available = state.deliveries.filter((d) => d.status === "a_attribuer");
-          return `${heading("Livraison & emploi", "Mes courses")}${jobRoles()}
-    <section class="panel selection-panel">${select(
-      "Livreur",
-      "worker",
-      state.workers.map((w) => [w.id, `${w.name} · ${w.profession}`]),
-      worker.id,
-    )}</section>
-    <div class="stats-grid section-gap">${stat(money(gains.total), "Gains cumulés", "", "briefcase")}${stat(gains.completed.length, "Courses terminées", "", "check")}${stat(worker.trained ? (workerAvailable(state, worker) ? "Disponible" : "En course") : "En formation", "Mon statut", "", "users")}</div>
-    ${!worker.trained ? '<div class="info-box section-gap">Votre formation doit être validée par la coopérative avant d’accepter une course.</div>' : ""}
-    ${assigned.length ? panel("Ma course en cours", assigned.map((d) => `<div class="job-offer">${deliveryStatus(d)}${course(d)}${d.status === "attribuee" ? button("Démarrer la livraison", "start-delivery", `data-id="${esc(d.id)}"`, "primary", "arrow") : button("Confirmer la livraison", "finish-delivery", `data-id="${esc(d.id)}"`, "primary", "check")}</div>`).join("")) : panel("Courses disponibles", available.length ? available.map((d) => `<div class="list-row"><div><strong>${esc(d.from)} → ${esc(d.to)}</strong><p class="muted">${esc(d.parcel)} · ${money(d.fee)}</p></div>${workerAvailable(state, worker) ? button("Accepter cette course", "accept-course", `data-id="${esc(d.id)}"`, "quiet") : badge("Formation requise", "neutral")}</div>`).join("") : '<p class="muted">Aucune course en attente pour le moment.</p>')}
-    ${disclosure("worker-earnings", "Mes gains et versements", gains.completed.length ? gains.completed.map((d) => `<div class="list-row"><strong>${esc(d.from)} → ${esc(d.to)}</strong><span>${money(d.fee)} · ${d.settledAt ? "Versé" : d.payment ? "À verser" : "Paiement en attente"}</span></div>`).join("") + `<div class="total-line"><span>Total versé</span><strong>${money(gains.settled)}</strong></div>` : '<p class="muted">Aucune livraison terminée.</p>', "section-gap")}${sampleNote("Aucun versement réel.")}`;
-        }
-        function renderDelivery(state, ui) {
-          const own = state.deliveries.filter((d) => d.customer);
-          const selected = own.find((d) => d.id === ui.deliveryId) || own[0];
-          const worker = state.workers.find((w) => w.id === selected?.workerId);
-          const stages = ["a_attribuer", "attribuee", "en_cours", "livree"];
-          return `${heading("Livraison & emploi", "Envoyer un colis", "La coopérative attribue votre demande à un livreur.")}${jobRoles()}
-    <div class="content-split">${panel("Détails de la livraison", `<form data-form="delivery" class="form-stack"><div class="field-row">${field("Adresse de retrait", "from", "Anosy", "text", 'required maxlength="100"')}${field("Adresse de livraison", "to", "Analakely", "text", 'required maxlength="100"')}</div>${field("Description du colis", "parcel", "", "text", 'required maxlength="80" placeholder="Documents, petit colis…"')}${field("Budget proposé (Ar)", "fee", "5000", "number", 'min="0" max="200000" required')}<button type="submit" class="button button-primary">Demander une livraison ${icon("arrow")}</button></form>`)}
-    ${
-      selected
-        ? panel(
-            "Suivre ma livraison",
-            `${select(
-              "Ma demande",
-              "delivery-selection",
-              own.map((d) => [d.id, `${d.from} → ${d.to} · ${statusNames[d.status]}`]),
-              selected.id,
-            )}<div class="job-offer section-gap">${deliveryStatus(selected)}${course(selected)}</div><ol class="mini-timeline">${stages.map((stage, index) => `<li class="${stages.indexOf(selected.status) >= index ? "done" : ""}" ${stage === selected.status ? 'aria-current="step"' : ""}>${["Demande reçue", worker ? `Livreur : ${esc(worker.name)}` : "Attribution à un livreur", "Colis pris en charge", "Colis livré"][index]}</li>`).join("")}</ol>${selected.payment ? `<div class="success-box">${icon("check")}Paiement simulé · ${esc(selected.payment.method)} · ${money(selected.fee)}</div>` : selected.status === "livree" ? `<form data-form="delivery-payment" class="form-stack"><input type="hidden" name="id" value="${esc(selected.id)}"/>${select("Moyen de paiement", "method", ["MVola", "Orange Money", "Airtel Money"], "MVola")}<button type="submit" class="button button-primary">Simuler le paiement</button></form>` : ""}`,
-          )
-        : panel(
-            "Suivre ma livraison",
-            '<p class="muted">Aucune demande pour le moment.</p>',
-          )
-    }</div>${sampleNote("Aucune course ni aucun paiement réel.")}`;
-        }
-        function renderCooperative(state) {
-          const available = state.workers.filter((w) => workerAvailable(state, w));
-          const pending = state.deliveries.filter((d) => d.status === "a_attribuer");
-          const gains = state.workers.map((w) => ({
-            worker: w,
-            ...workerGains(state, w.id),
-          }));
-          return `${heading("Livraison & emploi", "Gérer la coopérative")}${jobRoles()}
-    <div class="stats-grid">${stat(state.workers.length, "Membres", `${state.workers.filter((w) => !w.trained).length} en formation`, "users")}${stat(pending.length, "Courses à attribuer", `${available.length} livreur(s) disponible(s)`, "box")}${stat(money(gains.reduce((n, g) => n + g.payable, 0)), "Montant à verser", "", "briefcase")}</div>
-    ${panel(
-      "Répartition des courses",
-      `<div class="table-scroll"><table><thead><tr><th>Trajet</th><th>Colis / budget</th><th>Statut</th><th>Membre / action</th></tr></thead><tbody>${state.deliveries
-        .map(
-          (d) =>
-            `<tr><td>${esc(d.from)} → ${esc(d.to)}</td><td>${esc(d.parcel)}<small class="block-text">${money(d.fee)}</small></td><td>${deliveryStatus(d)}</td><td>${
-              d.status === "a_attribuer"
-                ? available.length
-                  ? `<form data-form="assign" class="inline-form"><input type="hidden" name="id" value="${esc(d.id)}"/>${select(
-                      "Membre disponible",
-                      "workerId",
-                      available.map((w) => [w.id, w.name]),
-                      available[0].id,
-                    )}<button type="submit" class="button button-quiet">Affecter</button></form>`
-                  : '<span class="muted">Aucun membre disponible</span>'
-                : esc(state.workers.find((w) => w.id === d.workerId)?.name || "—")
-            }</td></tr>`,
-        )
-        .join("")}</tbody></table></div>`,
-    )}
-    <div class="secondary-tools section-gap">${disclosure("training", "Membres et formations", state.workers.map((w) => `<div class="list-row"><div><strong>${esc(w.name)}</strong><p class="muted">${esc(w.profession)}</p></div>${w.trained ? badge(workerAvailable(state, w) ? "Disponible" : "En course", workerAvailable(state, w) ? "green" : "blue") : button("Valider la formation", "train-worker", `data-id="${esc(w.id)}"`, "quiet")}</div>`).join(""))}
-    ${disclosure("settlements", "Versements aux membres", gains.map((g) => `<div class="list-row"><div><strong>${esc(g.worker.name)}</strong><p class="muted">${money(g.total)} gagnés · ${money(g.settled)} versés</p></div>${g.payable > 0 ? button(`Simuler le versement · ${money(g.payable)}`, "settle-worker", `data-id="${esc(g.worker.id)}"`, "quiet") : badge("Rien à verser", "neutral")}</div>`).join(""))}</div>${sampleNote("Aucun transfert d’argent réel.")}`;
-        }
-
-        return { renderJobs, renderWorker, renderDelivery, renderCooperative };
-      })();
       // Supervision
       modules.supervision = (() => {
         const {
@@ -3666,29 +3536,16 @@
         } = modules.ui;
 
         function architecture() {
-          const services = MODULES.filter((module) => module.id !== "supervision");
+          const services = MODULES;
           return `<div class="architecture panel">
     <div class="architecture-core">
       <span class="feature-icon teal">${icon("database")}</span>
-      <h2>Un système commun</h2>
-      <p>Base de données, API et comptes utilisateurs.</p>
+      <h2>Un monolithe modulaire</h2>
+      <p>Une application Java 17, un WAR sur Tomcat 11, une base PostgreSQL. Six modules métier et un socle commun pour les comptes et les rôles.</p>
       ${badge("À développer", "neutral")}
     </div>
     <div class="architecture-modules">${services.map((module) => `<a href="${url(module.id)}">${icon(module.icon)}<strong>${module.name}</strong>${icon("arrow")}</a>`).join("")}</div>
   </div>`;
-        }
-
-        function objectives() {
-          const times = [
-            ["Anosy → Analakely", 45, 28],
-            ["Ampefiloha → Centre", 55, 35],
-            ["Behoririka → Centre", 50, 32],
-          ];
-          return `<p class="muted small">Exemples : ces temps de trajet ne sont pas mesurés.</p>
-    <div class="chart-legend"><span><i></i>Exemple de départ</span><span><i></i>Objectif</span></div>
-    <div class="comparison-chart" role="img" aria-label="${times.map(([label, before, after]) => `${label} : de ${before} à ${after} minutes`).join(" ; ")}">
-      ${times.map(([label, before, after]) => `<div class="bar-group"><span>${label}</span><div class="bar-pair"><div style="width:${(before / 60) * 100}%" class="bar-before"><b>${before} min</b></div><div style="width:${(after / 60) * 100}%" class="bar-after"><b>${after} min</b></div></div></div>`).join("")}
-    </div>`;
         }
 
         function dashboard(state) {
@@ -3699,7 +3556,7 @@
             .slice(0, 8)
             .map(
               (entry) => `
-    <div class="list-row"><strong>${esc(entry.text)}</strong><time datetime="${esc(entry.at)}">${new Date(entry.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</time></div>`,
+    <div class="list-row"><strong>${esc(entry.text)}</strong><time datetime="${esc(entry.at)}">${new Date(entry.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Indian/Antananarivo" })}</time></div>`,
             )
             .join("");
           return `<div class="stats-grid">
@@ -3711,15 +3568,15 @@
       "Covoiturage",
       "users",
     )}
-    ${stat(state.workers.filter((worker) => worker.fromCart).length, "Membres en reconversion", `${state.workers.filter((worker) => worker.trained).length} membres formés`, "briefcase")}
+    ${stat(modules.reconversion.stats().dossiers, "Bilans de reconversion", `${modules.reconversion.stats().demandes} demande(s) de formation ou candidature · session actuelle`, "briefcase")}
   </div>
   ${panel("Activité récente", activity || '<p class="muted">Les actions simulées apparaîtront ici.</p>')}
-  ${disclosure("objectives", "Objectifs de temps de trajet", objectives(), "section-gap")}`;
+  ${panel("Résultats de simulation", `<p class="muted">Aucune mesure disponible pour le moment. Comparez les quatre scénarios à paramètres identiques dans le simulateur.</p><a class="button button-quiet" href="${url("simulateur")}">Ouvrir le simulateur ${icon("arrow")}</a>`)}`;
         }
 
         function renderAdmin(state) {
           const isArchitecture = route() === "supervision/architecture";
-          return `${heading("Supervision", isArchitecture ? "Architecture du projet" : "Suivre l’activité", "", isArchitecture ? "" : button("Exporter les données", "export", "", "quiet", "database"))}
+          return `${heading("Dashboard global", isArchitecture ? "Architecture du projet" : "Suivre l’activité", "", isArchitecture ? "" : button("Exporter les données", "export", "", "quiet", "database"))}
     ${roles([
       ["supervision", "Vue d’ensemble", "chart"],
       ["supervision/architecture", "Architecture", "database"],
@@ -3730,6 +3587,80 @@
 
         return { renderAdmin };
       })();
+
+      // Parcours de reconversion : états de démonstration en mémoire.
+      modules.reconversion = (() => {
+        const { heading, jobRoles, panel, field, select, badge, esc, link, route } = modules.ui;
+        let dossier = null, estimate = null;
+        const offers = [{ id: "offre-1", title: "Aide-logisticien", company: "Coopérative de démonstration", description: "Préparation et suivi des livraisons" }];
+        const requests = new Set();
+        const training = ["Logistique et livraison", "Conduite et sécurité routière", "Maintenance de véhicules"];
+        function submit(kind, data) {
+          if (kind === "offre") {
+            const title = String(data.title || "").trim(), company = String(data.company || "").trim();
+            if (title.length < 3 || company.length < 2) throw new Error("Renseignez le poste et le nom de l’employeur.");
+            offers.push({ id: `offre-${offers.length + 1}`, title, company, description: "Offre publiée dans cette démonstration" });
+            return "Offre de démonstration publiée.";
+          }
+          if (kind === "bilan") {
+            if (String(data.name || "").trim().length < 2 || !["logistique", "conduite", "mecanique"].includes(data.skill)) throw new Error("Renseignez le nom et une compétence du bénéficiaire.");
+            dossier = { ...data, orientation: data.skill === "mecanique" ? training[2] : data.skill === "conduite" ? training[1] : training[0] };
+            return "Bilan de démonstration enregistré. Votre orientation est disponible.";
+          }
+          const amount = Number(data.amount), months = Number(data.months);
+          if (!Number.isFinite(amount) || amount <= 0 || amount > 10000000 || !Number.isInteger(months) || months < 1 || months > 60)
+            throw new Error("Indiquez un montant de 1 à 10 000 000 Ar et une durée de 1 à 60 mois.");
+          const monthly = Math.floor(amount / months);
+          estimate = { amount, months, monthly, last: amount - monthly * (months - 1) };
+          return "Estimation calculée, sans intérêt ni frais.";
+        }
+        function render() {
+          const path = route();
+          let body;
+          if (path === "emploi/formations") {
+            body = panel("Sessions de formation", training.map((name, i) => `<div class="list-row"><div><strong>${name}</strong><p class="muted">Session illustrative · Antananarivo · 4 semaines</p></div><button class="button button-quiet" data-enroll="formation-${i}" ${requests.has(`formation-${i}`) ? "disabled" : ""}>${requests.has(`formation-${i}`) ? "Inscription demandée" : "Demander une inscription"}</button></div>`).join(""))
+              + panel("Offres d’emploi", offers.map(offer => `<div class="list-row"><div><strong>${esc(offer.title)} · ${esc(offer.company)}</strong><p class="muted">${esc(offer.description)} · Offre fictive</p></div><button class="button button-primary" data-enroll="${offer.id}" ${requests.has(offer.id) ? "disabled" : ""}>${requests.has(offer.id) ? "Candidature envoyée" : "Candidater"}</button></div>`).join(""));
+          } else if (path === "emploi/employeur") {
+            body = `<div class="content-split">${panel("Publier une offre", `<form data-form="offre" class="form-stack">${field("Intitulé du poste", "title", "", "text", 'required minlength="3" maxlength="100"')}${field("Employeur", "company", "", "text", 'required minlength="2" maxlength="100"')}<button class="button button-primary">Publier l’offre de démonstration</button></form>`)}${panel("Offres et candidatures", offers.map(offer => `<div class="list-row"><div><strong>${esc(offer.title)}</strong><p class="muted">${esc(offer.company)} · ${requests.has(offer.id) ? "1 candidature à examiner" : "Aucune candidature"}</p></div>${badge(requests.has(offer.id) ? "À examiner" : "Publiée")}</div>`).join(""))}</div>`;
+          } else if (path === "emploi/financement") {
+            body = `<div class="content-split">${panel("Estimer un échéancier", `<form data-form="financement" class="form-stack">${field("Montant à financer (Ar)", "amount", estimate?.amount || 600000, "number", 'min="1" max="10000000" step="1" required')}${field("Durée (mois)", "months", estimate?.months || 12, "number", 'min="1" max="60" step="1" required')}<button class="button button-primary">Calculer</button></form>`)}${panel("Proposition indicative", estimate ? `<h3>${estimate.monthly.toLocaleString("fr-FR")} Ar / mois</h3><p>${estimate.months - 1} mensualité(s) de ${estimate.monthly.toLocaleString("fr-FR")} Ar, puis ${estimate.last.toLocaleString("fr-FR")} Ar.</p><p>Total : ${estimate.amount.toLocaleString("fr-FR")} Ar. Estimation sans intérêt ni frais, soumise à examen du dossier.</p>` : '<p class="muted">Renseignez le montant et la durée pour afficher une estimation.</p>')}</div>`;
+          } else if (path === "emploi/suivi") {
+            body = panel("Suivi du dossier · Conseiller emploi", dossier ? `<h3>${esc(dossier.name)}</h3><p>Orientation proposée : ${esc(dossier.orientation)}</p>${badge("Bilan réalisé")}<p>${requests.size} demande(s) de formation ou candidature. Placement : en attente.</p>` : '<p class="muted">Aucun bilan saisi dans cette session.</p>') + panel("Espace employeur", '<p>Publiez une offre fictive et consultez les compteurs de candidatures dans l’espace dédié.</p>' + link("emploi/employeur", "Ouvrir l’espace employeur", "quiet"));
+          } else {
+            body = `<div class="content-split">${panel("1. Profil et bilan de compétences", `<form data-form="bilan" class="form-stack">${field("Nom du bénéficiaire", "name", dossier?.name || "", "text", 'required maxlength="80" autocomplete="name"')}${select("Activité actuelle", "activity", ["Charretier", "Autre activité"], dossier?.activity || "Charretier")}${select("Compétence à valoriser", "skill", [["logistique", "Transport et organisation"], ["conduite", "Conduite"], ["mecanique", "Réparation et mécanique"]], dossier?.skill || "logistique")}${select("Disponibilité", "availability", ["Temps plein", "Temps partiel"], dossier?.availability || "Temps plein")}<button class="button button-primary">Obtenir mon orientation</button></form>`)}${panel("2. Proposition d’orientation", dossier ? `<h3>${esc(dossier.orientation)}</h3><p>Cette piste correspond à la compétence déclarée : ${esc({logistique:"transport et organisation", conduite:"conduite", mecanique:"réparation et mécanique"}[dossier.skill])}. Un conseiller confirme ensuite le projet et les prérequis.</p>${link("emploi/formations", "Voir les formations et les offres")}` : '<p class="muted">Complétez le bilan pour recevoir une proposition expliquée.</p>')}</div>${panel("3. Formation, candidature et placement", '<p>Choisissez une formation, candidatez à une offre, puis suivez votre dossier avec un conseiller. Une estimation de financement accompagne votre projet.</p>' + link("emploi/financement", "Estimer mon financement", "quiet"))}`;
+          }
+          return heading("Emploi & reconversion", "Construire un nouveau parcours", "Du métier de charretier à une activité durable : bilan, orientation, formation et emploi.") + jobRoles() + body + '<p class="sample-note">Démonstration locale · Dossier et demandes conservés pour cette session · Aucun paiement réel.</p>';
+        }
+        return { render, submit,
+          stats: () => ({ dossiers: dossier ? 1 : 0, demandes: requests.size }),
+          enroll(id) {
+            if (!dossier) throw new Error("Complétez d’abord votre profil et votre bilan dans « Mon parcours ».");
+            if (!/^formation-[0-2]$/.test(id) && !offers.some(offer => offer.id === id)) throw new Error("Formation ou offre introuvable.");
+            requests.add(id);
+          }
+        };
+      })();
+      // Prévisualisation du simulateur ; aucun algorithme de décision de M1 n’est recopié.
+      modules.simulation = (() => {
+        const { heading, panel, field, select, button, badge, esc } = modules.ui;
+        let config = { seed: "42", demand: "600", duration: "300", mode: "fixes", carts: "avec" }, status = "ready";
+        function configure(data) {
+          for (const [key, min, max] of [["seed", 0, 2147483647], ["demand", 1, 5000], ["duration", 60, 3600]]) {
+            if (!Number.isInteger(Number(data[key])) || Number(data[key]) < min || Number(data[key]) > max) throw new Error("Vérifiez les paramètres du scénario.");
+          }
+          config = data; status = "ready";
+          return "Configuration appliquée à la prévisualisation.";
+        }
+        function act(action) { status = action === "simulation-start" ? "running" : action === "simulation-pause" ? "paused" : "ready"; }
+        function render() {
+          return heading("Simulation", "Comparer les scénarios de circulation", "Un même réseau, une même demande et une même graine pour les quatre scénarios.") +
+            '<div class="info-box">Mode démonstration visuelle · API de décision indisponible. L’animation illustre la scène ; les indicateurs attendent les décisions du moteur Java.</div>' +
+            `<div class="content-split section-gap">${panel("Configurer le scénario", `<form data-form="scenario" class="form-stack">${select("Régulation", "mode", ["fixes", "intelligents"], config.mode)}${select("Charrettes", "carts", ["avec", "sans"], config.carts)}${field("Graine aléatoire", "seed", config.seed, "number", 'min="0" max="2147483647" required')}${field("Demande (véhicules / heure)", "demand", config.demand, "number", 'min="1" max="5000" required')}${field("Durée d’observation (secondes)", "duration", config.duration, "number", 'min="60" max="3600" required')}<button class="button button-primary">Appliquer les paramètres</button></form>`)}${panel("Carrefour · aperçu du réseau", `<div class="simulation-scene ${status}" aria-label="Aperçu animé d’un carrefour, sans calcul de trafic"><div class="simulation-road horizontal"></div><div class="simulation-road vertical"></div><span class="simulation-vehicle first"></span><span class="simulation-vehicle second"></span>${config.carts === "avec" ? '<span class="simulation-cart">Charrette</span>' : ""}</div><p>${badge({ready:"Prêt",running:"Animation en cours",paused:"En pause"}[status])} Feux ${esc(config.mode)} · ${esc(config.carts)} charrettes</p><div class="simulation-controls">${button("Lancer", "simulation-start", status === "running" ? "disabled" : "", "primary", "play")}${button("Pause", "simulation-pause", status !== "running" ? "disabled" : "", "quiet")}${button("Réinitialiser", "simulation-reset", "", "quiet")}</div><p class="sample-note">Aperçu CSS. La scène Three.js et la sauvegarde des résultats sont à raccorder.</p>`)}</div>` +
+            panel("Comparaison des quatre scénarios", `<p>Réseau : carrefour de démonstration · Demande : ${esc(config.demand)} véh/h · Durée : ${esc(config.duration)} s · Graine : ${esc(config.seed)}.</p><div class="table-scroll"><table><thead><tr><th>Scénario</th><th>Attente moyenne (s)</th><th>Parcours moyen (s)</th><th>Débit (véh/h)</th><th>File moyenne (véh)</th></tr></thead><tbody>${["Fixes · avec charrettes", "Fixes · sans charrettes", "Intelligents · avec charrettes", "Intelligents · sans charrettes"].map(name => `<tr><td>${name}</td><td colspan="4">En attente du moteur de simulation</td></tr>`).join("")}</tbody></table></div><p class="sample-note">Aucun résultat mesuré disponible. Les résultats comparables utilisent les mêmes paramètres d’observation.</p>`);
+        }
+        return { render, configure, act };
+      })();
+
       // Schémas interactifs hors ligne
       modules.maps = (() => {
         function createMobilityMap(container, options) {
@@ -3803,8 +3734,6 @@
         const { renderBus, renderBusManager, renderStopScreen } = modules.transport;
         const { renderRides, renderDriver } = modules.rides;
         const { renderAdmin } = modules.supervision;
-        const { renderJobs, renderWorker, renderDelivery, renderCooperative } =
-          modules.jobs;
 
         const PAGES = {
           "": renderHome,
@@ -3814,10 +3743,13 @@
           "bus/arret": renderStopScreen,
           covoiturage: renderRides,
           "covoiturage/conducteur": renderDriver,
-          emploi: renderJobs,
-          "emploi/charretier": renderWorker,
-          "emploi/livraisons": renderDelivery,
-          "emploi/cooperative": renderCooperative,
+          emploi: modules.reconversion.render,
+          "emploi/charretier": modules.reconversion.render,
+          simulateur: modules.simulation.render,
+          "emploi/formations": modules.reconversion.render,
+          "emploi/financement": modules.reconversion.render,
+          "emploi/suivi": modules.reconversion.render,
+          "emploi/employeur": modules.reconversion.render,
           supervision: renderAdmin,
           "supervision/architecture": renderAdmin,
         };
@@ -3991,6 +3923,11 @@
           if (!target || target.disabled) return;
           const { action, id } = target.dataset;
           try {
+            if (action.startsWith("simulation-")) {
+              modules.simulation.act(action);
+              render();
+              return;
+            }
             switch (action) {
               case "intro":
                 startIntro(() => target.focus({ preventScroll: true }));
@@ -4109,6 +4046,14 @@
           event.preventDefault();
           const data = Object.fromEntries(new FormData(form));
           try {
+            if (["bilan", "financement", "offre", "scenario"].includes(form.dataset.form)) {
+              const message = form.dataset.form === "scenario"
+                ? modules.simulation.configure(data)
+                : modules.reconversion.submit(form.dataset.form, data);
+              render();
+              toast(message);
+              return;
+            }
             switch (form.dataset.form) {
               case "plan":
                 commit("plan", data);
@@ -4211,6 +4156,15 @@
         window.addEventListener("hashchange", () => {
           setNavigationOpen(false);
           render(true);
+        });
+        view.addEventListener("click", (event) => {
+          const target = event.target.closest("[data-enroll]");
+          if (!target) return;
+          try {
+            modules.reconversion.enroll(target.dataset.enroll);
+            render();
+            toast("Demande enregistrée dans cette démonstration.");
+          } catch (error) { toast(error.message); }
         });
         document.querySelector(".site-footer").innerHTML =
           `<span>Andeha · Antananarivo</span><span>Démonstration · Données simulées · Fonctionne hors ligne</span>`;
